@@ -1,0 +1,2631 @@
+{
+ "items": [
+  {
+   "split": "train",
+   "ann_id": 11384,
+   "image": 4061,
+   "file": "set02_V002_lwir_I01051.png",
+   "height": 59,
+   "z": 0.4105059431218093,
+   "stratum": "train_band2",
+   "id": "v000"
+  },
+  {
+   "split": "train",
+   "ann_id": 417,
+   "image": 196,
+   "file": "set00_V000_lwir_I01775.png",
+   "height": 63,
+   "z": 0.7113997004617146,
+   "stratum": "train_band3",
+   "id": "v001"
+  },
+  {
+   "split": "train",
+   "ann_id": 21639,
+   "image": 7377,
+   "file": "set05_V000_lwir_I01561.png",
+   "height": 101,
+   "z": 1.7172513403824319,
+   "stratum": "train_band4",
+   "id": "v002"
+  },
+  {
+   "split": "test",
+   "stratum": "test_high_detected",
+   "image": 1503,
+   "gt_index": 1,
+   "file": "set09_V000_lwir_I00979.png",
+   "height": 121.0,
+   "z": 1.0723068495752641,
+   "id": "v003"
+  },
+  {
+   "split": "train",
+   "ann_id": 17726,
+   "image": 6106,
+   "file": "set04_V000_lwir_I02145.png",
+   "height": 113,
+   "z": -0.04097709578763436,
+   "stratum": "train_band0",
+   "id": "v004"
+  },
+  {
+   "split": "train",
+   "ann_id": 14553,
+   "image": 5187,
+   "file": "set03_V000_lwir_I01499.png",
+   "height": 49,
+   "z": 0.9856607301834118,
+   "stratum": "train_band4",
+   "id": "v005"
+  },
+  {
+   "split": "train",
+   "ann_id": 8174,
+   "image": 2944,
+   "file": "set02_V000_lwir_I00671.png",
+   "height": 173,
+   "z": 0.2634326612925073,
+   "stratum": "train_band1",
+   "id": "v006"
+  },
+  {
+   "split": "train",
+   "ann_id": 8121,
+   "image": 2922,
+   "file": "set02_V000_lwir_I00627.png",
+   "height": 97,
+   "z": 0.5233902923014779,
+   "stratum": "train_band2",
+   "id": "v007"
+  },
+  {
+   "split": "train",
+   "ann_id": 13701,
+   "image": 4853,
+   "file": "set03_V000_lwir_I00269.png",
+   "height": 159,
+   "z": 1.5485328999026526,
+   "stratum": "train_band4",
+   "id": "v008"
+  },
+  {
+   "split": "train",
+   "ann_id": 3198,
+   "image": 1450,
+   "file": "set00_V008_lwir_I00125.png",
+   "height": 31,
+   "z": 0.6859853852792525,
+   "stratum": "train_band3",
+   "id": "v009"
+  },
+  {
+   "split": "train",
+   "ann_id": 5093,
+   "image": 1966,
+   "file": "set01_V000_lwir_I01887.png",
+   "height": 88,
+   "z": 0.3029248388580987,
+   "stratum": "train_band1",
+   "id": "v010"
+  },
+  {
+   "split": "test",
+   "stratum": "test_high_detected",
+   "image": 1809,
+   "gt_index": 1,
+   "file": "set10_V000_lwir_I03599.png",
+   "height": 106.0,
+   "z": 1.778546652008773,
+   "id": "v011"
+  },
+  {
+   "split": "train",
+   "ann_id": 21411,
+   "image": 7345,
+   "file": "set05_V000_lwir_I01497.png",
+   "height": 73,
+   "z": 0.7376646136860663,
+   "stratum": "train_band3",
+   "id": "v012"
+  },
+  {
+   "split": "train",
+   "ann_id": 11461,
+   "image": 4090,
+   "file": "set02_V002_lwir_I01131.png",
+   "height": 53,
+   "z": 0.17049689553963404,
+   "stratum": "train_band1",
+   "id": "v013"
+  },
+  {
+   "split": "train",
+   "ann_id": 20160,
+   "image": 6991,
+   "file": "set05_V000_lwir_I00483.png",
+   "height": 147,
+   "z": 0.8141730203571435,
+   "stratum": "train_band3",
+   "id": "v014"
+  },
+  {
+   "split": "train",
+   "ann_id": 2512,
+   "image": 1179,
+   "file": "set00_V006_lwir_I00301.png",
+   "height": 135,
+   "z": 0.2120896085339678,
+   "stratum": "train_band1",
+   "id": "v015"
+  },
+  {
+   "split": "train",
+   "ann_id": 2573,
+   "image": 1216,
+   "file": "set00_V007_lwir_I00173.png",
+   "height": 44,
+   "z": 1.2307145043010375,
+   "stratum": "train_band4",
+   "id": "v016"
+  },
+  {
+   "split": "train",
+   "ann_id": 8272,
+   "image": 3000,
+   "file": "set02_V000_lwir_I00793.png",
+   "height": 33,
+   "z": 0.2779020883244961,
+   "stratum": "train_band1",
+   "id": "v017"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 1353,
+   "gt_index": 7,
+   "file": "set08_V002_lwir_I00479.png",
+   "height": 75.0,
+   "z": -0.41447323703801625,
+   "id": "v018"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 1382,
+   "gt_index": 5,
+   "file": "set08_V002_lwir_I01059.png",
+   "height": 57.0,
+   "z": 0.17137882196653073,
+   "id": "v019"
+  },
+  {
+   "split": "train",
+   "ann_id": 14995,
+   "image": 5363,
+   "file": "set03_V001_lwir_I00135.png",
+   "height": 53,
+   "z": 0.5970078798319167,
+   "stratum": "train_band2",
+   "id": "v020"
+  },
+  {
+   "split": "train",
+   "ann_id": 4301,
+   "image": 1811,
+   "file": "set01_V000_lwir_I01577.png",
+   "height": 39,
+   "z": 1.1128816119213598,
+   "stratum": "train_band4",
+   "id": "v021"
+  },
+  {
+   "split": "train",
+   "ann_id": 10625,
+   "image": 3788,
+   "file": "set02_V002_lwir_I00155.png",
+   "height": 46,
+   "z": 0.5901765901298672,
+   "stratum": "train_band2",
+   "id": "v022"
+  },
+  {
+   "split": "train",
+   "ann_id": 21792,
+   "image": 7396,
+   "file": "set05_V000_lwir_I01599.png",
+   "height": 156,
+   "z": 0.8420146121462764,
+   "stratum": "train_band3",
+   "id": "v023"
+  },
+  {
+   "split": "train",
+   "ann_id": 5354,
+   "image": 2040,
+   "file": "set01_V000_lwir_I02053.png",
+   "height": 115,
+   "z": 0.45194017814075976,
+   "stratum": "train_band2",
+   "id": "v024"
+  },
+  {
+   "split": "train",
+   "ann_id": 508,
+   "image": 239,
+   "file": "set00_V000_lwir_I02203.png",
+   "height": 85,
+   "z": 0.7063536047849792,
+   "stratum": "train_band3",
+   "id": "v025"
+  },
+  {
+   "split": "train",
+   "ann_id": 8759,
+   "image": 3226,
+   "file": "set02_V001_lwir_I00053.png",
+   "height": 89,
+   "z": -0.19316924889934936,
+   "stratum": "train_band0",
+   "id": "v026"
+  },
+  {
+   "split": "train",
+   "ann_id": 479,
+   "image": 225,
+   "file": "set00_V000_lwir_I02175.png",
+   "height": 71,
+   "z": 0.3427845008623304,
+   "stratum": "train_band2",
+   "id": "v027"
+  },
+  {
+   "split": "train",
+   "ann_id": 18819,
+   "image": 6471,
+   "file": "set04_V001_lwir_I01307.png",
+   "height": 88,
+   "z": 0.9178893513109888,
+   "stratum": "train_band3",
+   "id": "v028"
+  },
+  {
+   "split": "train",
+   "ann_id": 3157,
+   "image": 1432,
+   "file": "set00_V007_lwir_I01423.png",
+   "height": 72,
+   "z": 0.14299111241217055,
+   "stratum": "train_band1",
+   "id": "v029"
+  },
+  {
+   "split": "train",
+   "ann_id": 8353,
+   "image": 3029,
+   "file": "set02_V000_lwir_I00851.png",
+   "height": 141,
+   "z": -0.2731677011108151,
+   "stratum": "train_band0",
+   "id": "v030"
+  },
+  {
+   "split": "train",
+   "ann_id": 20199,
+   "image": 7004,
+   "file": "set05_V000_lwir_I00509.png",
+   "height": 169,
+   "z": 0.7972190290843356,
+   "stratum": "train_band3",
+   "id": "v031"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 99,
+   "gt_index": 2,
+   "file": "set06_V001_lwir_I00479.png",
+   "height": 88.0,
+   "z": -0.054857498803239715,
+   "id": "v032"
+  },
+  {
+   "split": "train",
+   "ann_id": 16230,
+   "image": 5645,
+   "file": "set03_V001_lwir_I00917.png",
+   "height": 58,
+   "z": 1.4766623768448417,
+   "stratum": "train_band4",
+   "id": "v033"
+  },
+  {
+   "split": "train",
+   "ann_id": 10515,
+   "image": 3749,
+   "file": "set02_V002_lwir_I00055.png",
+   "height": 42,
+   "z": 0.9940082202851264,
+   "stratum": "train_band4",
+   "id": "v034"
+  },
+  {
+   "split": "train",
+   "ann_id": 18373,
+   "image": 6402,
+   "file": "set04_V001_lwir_I01169.png",
+   "height": 59,
+   "z": 1.462795521024426,
+   "stratum": "train_band4",
+   "id": "v035"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 2183,
+   "gt_index": 1,
+   "file": "set11_V001_lwir_I00179.png",
+   "height": 52.0,
+   "z": 0.257341817725038,
+   "id": "v036"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 360,
+   "gt_index": 2,
+   "file": "set06_V003_lwir_I01339.png",
+   "height": 46.0,
+   "z": 0.24899805050077983,
+   "id": "v037"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_detected",
+   "image": 468,
+   "gt_index": 5,
+   "file": "set06_V003_lwir_I03499.png",
+   "height": 36.0,
+   "z": 0.11332734813320823,
+   "id": "v038"
+  },
+  {
+   "split": "test",
+   "stratum": "test_high_detected",
+   "image": 1270,
+   "gt_index": 5,
+   "file": "set08_V001_lwir_I01779.png",
+   "height": 45.0,
+   "z": 1.6559209568688087,
+   "id": "v039"
+  },
+  {
+   "split": "train",
+   "ann_id": 6668,
+   "image": 2369,
+   "file": "set01_V001_lwir_I00811.png",
+   "height": 49,
+   "z": 0.42661104877593453,
+   "stratum": "train_band2",
+   "id": "v040"
+  },
+  {
+   "split": "train",
+   "ann_id": 17298,
+   "image": 5999,
+   "file": "set04_V000_lwir_I01931.png",
+   "height": 96,
+   "z": 0.2858001160692299,
+   "stratum": "train_band1",
+   "id": "v041"
+  },
+  {
+   "split": "train",
+   "ann_id": 2878,
+   "image": 1289,
+   "file": "set00_V007_lwir_I00319.png",
+   "height": 188,
+   "z": 0.7054491985950543,
+   "stratum": "train_band3",
+   "id": "v042"
+  },
+  {
+   "split": "train",
+   "ann_id": 1186,
+   "image": 668,
+   "file": "set00_V003_lwir_I00583.png",
+   "height": 39,
+   "z": -0.04797842157169622,
+   "stratum": "train_band0",
+   "id": "v043"
+  },
+  {
+   "split": "train",
+   "ann_id": 18047,
+   "image": 6239,
+   "file": "set04_V000_lwir_I02411.png",
+   "height": 59,
+   "z": 0.8345949861624683,
+   "stratum": "train_band3",
+   "id": "v044"
+  },
+  {
+   "split": "train",
+   "ann_id": 10375,
+   "image": 3720,
+   "file": "set02_V001_lwir_I01833.png",
+   "height": 62,
+   "z": -0.43506734049525925,
+   "stratum": "train_band0",
+   "id": "v045"
+  },
+  {
+   "split": "train",
+   "ann_id": 2449,
+   "image": 1139,
+   "file": "set00_V006_lwir_I00221.png",
+   "height": 51,
+   "z": 0.6159098982232563,
+   "stratum": "train_band2",
+   "id": "v046"
+  },
+  {
+   "split": "train",
+   "ann_id": 7501,
+   "image": 2637,
+   "file": "set01_V003_lwir_I00899.png",
+   "height": 191,
+   "z": 0.5752638924246798,
+   "stratum": "train_band2",
+   "id": "v047"
+  },
+  {
+   "split": "train",
+   "ann_id": 4280,
+   "image": 1807,
+   "file": "set01_V000_lwir_I01569.png",
+   "height": 33,
+   "z": 0.8864871975346498,
+   "stratum": "train_band3",
+   "id": "v048"
+  },
+  {
+   "split": "train",
+   "ann_id": 20248,
+   "image": 7020,
+   "file": "set05_V000_lwir_I00541.png",
+   "height": 37,
+   "z": 1.5295680074282414,
+   "stratum": "train_band4",
+   "id": "v049"
+  },
+  {
+   "split": "train",
+   "ann_id": 6447,
+   "image": 2333,
+   "file": "set01_V001_lwir_I00739.png",
+   "height": 49,
+   "z": 0.8464346173887818,
+   "stratum": "train_band3",
+   "id": "v050"
+  },
+  {
+   "split": "train",
+   "ann_id": 10154,
+   "image": 3635,
+   "file": "set02_V001_lwir_I00981.png",
+   "height": 216,
+   "z": 0.2830353338225385,
+   "stratum": "train_band1",
+   "id": "v051"
+  },
+  {
+   "split": "test",
+   "stratum": "test_high_detected",
+   "image": 1718,
+   "gt_index": 0,
+   "file": "set10_V000_lwir_I01779.png",
+   "height": 86.0,
+   "z": 1.5117434479282728,
+   "id": "v052"
+  },
+  {
+   "split": "train",
+   "ann_id": 5028,
+   "image": 1954,
+   "file": "set01_V000_lwir_I01863.png",
+   "height": 153,
+   "z": 0.5540909206165169,
+   "stratum": "train_band2",
+   "id": "v053"
+  },
+  {
+   "split": "train",
+   "ann_id": 9870,
+   "image": 3531,
+   "file": "set02_V001_lwir_I00773.png",
+   "height": 57,
+   "z": -0.1273046188334076,
+   "stratum": "train_band0",
+   "id": "v054"
+  },
+  {
+   "split": "train",
+   "ann_id": 18934,
+   "image": 6494,
+   "file": "set04_V001_lwir_I01353.png",
+   "height": 99,
+   "z": 0.7593157838617263,
+   "stratum": "train_band3",
+   "id": "v055"
+  },
+  {
+   "split": "train",
+   "ann_id": 14592,
+   "image": 5211,
+   "file": "set03_V000_lwir_I01653.png",
+   "height": 59,
+   "z": 1.0289968745920886,
+   "stratum": "train_band4",
+   "id": "v056"
+  },
+  {
+   "split": "train",
+   "ann_id": 18808,
+   "image": 6469,
+   "file": "set04_V001_lwir_I01303.png",
+   "height": 107,
+   "z": 1.495882310988237,
+   "stratum": "train_band4",
+   "id": "v057"
+  },
+  {
+   "split": "train",
+   "ann_id": 4342,
+   "image": 1819,
+   "file": "set01_V000_lwir_I01593.png",
+   "height": 115,
+   "z": 0.31461652553816455,
+   "stratum": "train_band1",
+   "id": "v058"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 1265,
+   "gt_index": 0,
+   "file": "set08_V001_lwir_I01679.png",
+   "height": 37.0,
+   "z": -0.12333324389398972,
+   "id": "v059"
+  },
+  {
+   "split": "train",
+   "ann_id": 12008,
+   "image": 4236,
+   "file": "set02_V003_lwir_I00141.png",
+   "height": 51,
+   "z": 0.7233446906835339,
+   "stratum": "train_band3",
+   "id": "v060"
+  },
+  {
+   "split": "train",
+   "ann_id": 8168,
+   "image": 2942,
+   "file": "set02_V000_lwir_I00667.png",
+   "height": 34,
+   "z": -0.026861269594209765,
+   "stratum": "train_band0",
+   "id": "v061"
+  },
+  {
+   "split": "train",
+   "ann_id": 5730,
+   "image": 2148,
+   "file": "set01_V001_lwir_I00095.png",
+   "height": 100,
+   "z": -0.14281926856143362,
+   "stratum": "train_band0",
+   "id": "v062"
+  },
+  {
+   "split": "train",
+   "ann_id": 19741,
+   "image": 6800,
+   "file": "set04_V001_lwir_I02595.png",
+   "height": 97,
+   "z": 0.5760146521845442,
+   "stratum": "train_band2",
+   "id": "v063"
+  },
+  {
+   "split": "train",
+   "ann_id": 16902,
+   "image": 5865,
+   "file": "set04_V000_lwir_I01379.png",
+   "height": 72,
+   "z": 0.5518746775594597,
+   "stratum": "train_band2",
+   "id": "v064"
+  },
+  {
+   "split": "train",
+   "ann_id": 5484,
+   "image": 2108,
+   "file": "set01_V001_lwir_I00015.png",
+   "height": 50,
+   "z": 0.6238624905471344,
+   "stratum": "train_band3",
+   "id": "v065"
+  },
+  {
+   "split": "train",
+   "ann_id": 3014,
+   "image": 1368,
+   "file": "set00_V007_lwir_I00941.png",
+   "height": 46,
+   "z": 1.6067548701765486,
+   "stratum": "train_band4",
+   "id": "v066"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 1312,
+   "gt_index": 17,
+   "file": "set08_V001_lwir_I02619.png",
+   "height": 52.0,
+   "z": -0.3882277983573923,
+   "id": "v067"
+  },
+  {
+   "split": "train",
+   "ann_id": 12818,
+   "image": 4575,
+   "file": "set02_V004_lwir_I00461.png",
+   "height": 34,
+   "z": 0.2607176707273453,
+   "stratum": "train_band1",
+   "id": "v068"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 1625,
+   "gt_index": 1,
+   "file": "set09_V000_lwir_I03419.png",
+   "height": 73.0,
+   "z": -0.13517578663102933,
+   "id": "v069"
+  },
+  {
+   "split": "train",
+   "ann_id": 17891,
+   "image": 6161,
+   "file": "set04_V000_lwir_I02255.png",
+   "height": 58,
+   "z": 0.5394406467808531,
+   "stratum": "train_band2",
+   "id": "v070"
+  },
+  {
+   "split": "train",
+   "ann_id": 22030,
+   "image": 7436,
+   "file": "set05_V000_lwir_I01679.png",
+   "height": 251,
+   "z": 0.3990112854209412,
+   "stratum": "train_band2",
+   "id": "v071"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 332,
+   "gt_index": 2,
+   "file": "set06_V003_lwir_I00779.png",
+   "height": 37.0,
+   "z": 0.135665414491525,
+   "id": "v072"
+  },
+  {
+   "split": "train",
+   "ann_id": 22052,
+   "image": 7440,
+   "file": "set05_V000_lwir_I01687.png",
+   "height": 256,
+   "z": -0.1831603849534852,
+   "stratum": "train_band0",
+   "id": "v073"
+  },
+  {
+   "split": "train",
+   "ann_id": 1766,
+   "image": 800,
+   "file": "set00_V004_lwir_I00765.png",
+   "height": 41,
+   "z": 0.09532197734701414,
+   "stratum": "train_band1",
+   "id": "v074"
+  },
+  {
+   "split": "train",
+   "ann_id": 9436,
+   "image": 3339,
+   "file": "set02_V001_lwir_I00279.png",
+   "height": 71,
+   "z": 0.4158847956457206,
+   "stratum": "train_band2",
+   "id": "v075"
+  },
+  {
+   "split": "test",
+   "stratum": "test_high_detected",
+   "image": 1267,
+   "gt_index": 3,
+   "file": "set08_V001_lwir_I01719.png",
+   "height": 41.0,
+   "z": 0.9432621801909489,
+   "id": "v076"
+  },
+  {
+   "split": "train",
+   "ann_id": 16766,
+   "image": 5832,
+   "file": "set04_V000_lwir_I01313.png",
+   "height": 34,
+   "z": 0.9755361968656195,
+   "stratum": "train_band4",
+   "id": "v077"
+  },
+  {
+   "split": "train",
+   "ann_id": 3211,
+   "image": 1453,
+   "file": "set00_V008_lwir_I00131.png",
+   "height": 28,
+   "z": 0.9053341773784339,
+   "stratum": "train_band3",
+   "id": "v078"
+  },
+  {
+   "split": "train",
+   "ann_id": 4934,
+   "image": 1932,
+   "file": "set01_V000_lwir_I01819.png",
+   "height": 89,
+   "z": 0.08537625951226252,
+   "stratum": "train_band1",
+   "id": "v079"
+  },
+  {
+   "split": "train",
+   "ann_id": 9445,
+   "image": 3342,
+   "file": "set02_V001_lwir_I00285.png",
+   "height": 74,
+   "z": 0.6134105331825194,
+   "stratum": "train_band2",
+   "id": "v080"
+  },
+  {
+   "split": "train",
+   "ann_id": 6851,
+   "image": 2446,
+   "file": "set01_V003_lwir_I00241.png",
+   "height": 49,
+   "z": 1.1444361243641425,
+   "stratum": "train_band4",
+   "id": "v081"
+  },
+  {
+   "split": "train",
+   "ann_id": 1791,
+   "image": 812,
+   "file": "set00_V004_lwir_I00791.png",
+   "height": 47,
+   "z": 0.7170667411425719,
+   "stratum": "train_band3",
+   "id": "v082"
+  },
+  {
+   "split": "train",
+   "ann_id": 12640,
+   "image": 4507,
+   "file": "set02_V004_lwir_I00307.png",
+   "height": 82,
+   "z": 0.8829787991581605,
+   "stratum": "train_band3",
+   "id": "v083"
+  },
+  {
+   "split": "train",
+   "ann_id": 7235,
+   "image": 2566,
+   "file": "set01_V003_lwir_I00757.png",
+   "height": 101,
+   "z": 0.1635066674160067,
+   "stratum": "train_band1",
+   "id": "v084"
+  },
+  {
+   "split": "train",
+   "ann_id": 12042,
+   "image": 4250,
+   "file": "set02_V003_lwir_I00169.png",
+   "height": 74,
+   "z": 0.2766303105665014,
+   "stratum": "train_band1",
+   "id": "v085"
+  },
+  {
+   "split": "train",
+   "ann_id": 3711,
+   "image": 1573,
+   "file": "set00_V008_lwir_I00371.png",
+   "height": 118,
+   "z": -0.04729325118200293,
+   "stratum": "train_band0",
+   "id": "v086"
+  },
+  {
+   "split": "train",
+   "ann_id": 3447,
+   "image": 1515,
+   "file": "set00_V008_lwir_I00255.png",
+   "height": 69,
+   "z": 1.9133694503547203,
+   "stratum": "train_band4",
+   "id": "v087"
+  },
+  {
+   "split": "train",
+   "ann_id": 11083,
+   "image": 3961,
+   "file": "set02_V002_lwir_I00729.png",
+   "height": 52,
+   "z": 0.9032544661932019,
+   "stratum": "train_band3",
+   "id": "v088"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 1365,
+   "gt_index": 3,
+   "file": "set08_V002_lwir_I00719.png",
+   "height": 46.0,
+   "z": -0.5359628863374286,
+   "id": "v089"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 2067,
+   "gt_index": 1,
+   "file": "set10_V001_lwir_I04059.png",
+   "height": 41.0,
+   "z": 0.1898982028147953,
+   "id": "v090"
+  },
+  {
+   "split": "train",
+   "ann_id": 10224,
+   "image": 3699,
+   "file": "set02_V001_lwir_I01791.png",
+   "height": 41,
+   "z": -0.10901300213926512,
+   "stratum": "train_band0",
+   "id": "v091"
+  },
+  {
+   "split": "train",
+   "ann_id": 5328,
+   "image": 2031,
+   "file": "set01_V000_lwir_I02035.png",
+   "height": 108,
+   "z": 0.31660265955705486,
+   "stratum": "train_band1",
+   "id": "v092"
+  },
+  {
+   "split": "train",
+   "ann_id": 8256,
+   "image": 2995,
+   "file": "set02_V000_lwir_I00783.png",
+   "height": 79,
+   "z": -0.003966534974165995,
+   "stratum": "train_band0",
+   "id": "v093"
+  },
+  {
+   "split": "train",
+   "ann_id": 8310,
+   "image": 3013,
+   "file": "set02_V000_lwir_I00819.png",
+   "height": 108,
+   "z": -0.08631978792178138,
+   "stratum": "train_band0",
+   "id": "v094"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 1271,
+   "gt_index": 0,
+   "file": "set08_V001_lwir_I01799.png",
+   "height": 75.0,
+   "z": 0.11487773880255804,
+   "id": "v095"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 282,
+   "gt_index": 0,
+   "file": "set06_V002_lwir_I01459.png",
+   "height": 35.0,
+   "z": -0.026662436799338336,
+   "id": "v096"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_detected",
+   "image": 1805,
+   "gt_index": 3,
+   "file": "set10_V000_lwir_I03519.png",
+   "height": 49.0,
+   "z": 0.02336955427057002,
+   "id": "v097"
+  },
+  {
+   "split": "train",
+   "ann_id": 12016,
+   "image": 4238,
+   "file": "set02_V003_lwir_I00145.png",
+   "height": 72,
+   "z": -0.09342801316896968,
+   "stratum": "train_band0",
+   "id": "v098"
+  },
+  {
+   "split": "train",
+   "ann_id": 12994,
+   "image": 4638,
+   "file": "set02_V004_lwir_I00713.png",
+   "height": 89,
+   "z": -0.04001141268378656,
+   "stratum": "train_band0",
+   "id": "v099"
+  },
+  {
+   "split": "train",
+   "ann_id": 6510,
+   "image": 2347,
+   "file": "set01_V001_lwir_I00767.png",
+   "height": 57,
+   "z": 0.47030488432330847,
+   "stratum": "train_band2",
+   "id": "v100"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 1137,
+   "gt_index": 5,
+   "file": "set08_V000_lwir_I01679.png",
+   "height": 44.0,
+   "z": 0.29545076012683213,
+   "id": "v101"
+  },
+  {
+   "split": "train",
+   "ann_id": 7027,
+   "image": 2514,
+   "file": "set01_V003_lwir_I00653.png",
+   "height": 119,
+   "z": 0.30982403643253503,
+   "stratum": "train_band1",
+   "id": "v102"
+  },
+  {
+   "split": "train",
+   "ann_id": 1160,
+   "image": 661,
+   "file": "set00_V003_lwir_I00435.png",
+   "height": 85,
+   "z": 1.8833688897814045,
+   "stratum": "train_band4",
+   "id": "v103"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_detected",
+   "image": 307,
+   "gt_index": 1,
+   "file": "set06_V003_lwir_I00279.png",
+   "height": 53.0,
+   "z": 0.05388511143011938,
+   "id": "v104"
+  },
+  {
+   "split": "train",
+   "ann_id": 8290,
+   "image": 3006,
+   "file": "set02_V000_lwir_I00805.png",
+   "height": 44,
+   "z": -0.47057399466143307,
+   "stratum": "train_band0",
+   "id": "v105"
+  },
+  {
+   "split": "train",
+   "ann_id": 16596,
+   "image": 5800,
+   "file": "set04_V000_lwir_I01231.png",
+   "height": 76,
+   "z": 0.3795311205779012,
+   "stratum": "train_band2",
+   "id": "v106"
+  },
+  {
+   "split": "test",
+   "stratum": "test_high_detected",
+   "image": 2118,
+   "gt_index": 3,
+   "file": "set11_V000_lwir_I00899.png",
+   "height": 66.0,
+   "z": 1.0458499780269908,
+   "id": "v107"
+  },
+  {
+   "split": "train",
+   "ann_id": 8411,
+   "image": 3061,
+   "file": "set02_V000_lwir_I01335.png",
+   "height": 51,
+   "z": 0.1657660182132432,
+   "stratum": "train_band1",
+   "id": "v108"
+  },
+  {
+   "split": "train",
+   "ann_id": 2675,
+   "image": 1245,
+   "file": "set00_V007_lwir_I00231.png",
+   "height": 57,
+   "z": 0.9297385557913518,
+   "stratum": "train_band3",
+   "id": "v109"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_detected",
+   "image": 1360,
+   "gt_index": 1,
+   "file": "set08_V002_lwir_I00619.png",
+   "height": 35.0,
+   "z": -0.23818151405614194,
+   "id": "v110"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 985,
+   "gt_index": 3,
+   "file": "set07_V002_lwir_I00219.png",
+   "height": 43.0,
+   "z": 0.24272354222836662,
+   "id": "v111"
+  },
+  {
+   "split": "train",
+   "ann_id": 22442,
+   "image": 7583,
+   "file": "set05_V000_lwir_I02385.png",
+   "height": 83,
+   "z": 0.0567201959233831,
+   "stratum": "train_band1",
+   "id": "v112"
+  },
+  {
+   "split": "train",
+   "ann_id": 2703,
+   "image": 1252,
+   "file": "set00_V007_lwir_I00245.png",
+   "height": 70,
+   "z": 0.5720318244860955,
+   "stratum": "train_band2",
+   "id": "v113"
+  },
+  {
+   "split": "train",
+   "ann_id": 4410,
+   "image": 1830,
+   "file": "set01_V000_lwir_I01615.png",
+   "height": 146,
+   "z": -0.20609503320171077,
+   "stratum": "train_band0",
+   "id": "v114"
+  },
+  {
+   "split": "train",
+   "ann_id": 12053,
+   "image": 4254,
+   "file": "set02_V003_lwir_I00177.png",
+   "height": 67,
+   "z": 0.6555364030035593,
+   "stratum": "train_band3",
+   "id": "v115"
+  },
+  {
+   "split": "train",
+   "ann_id": 4071,
+   "image": 1722,
+   "file": "set01_V000_lwir_I00137.png",
+   "height": 51,
+   "z": -0.3062872773003592,
+   "stratum": "train_band0",
+   "id": "v116"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 721,
+   "gt_index": 0,
+   "file": "set07_V000_lwir_I01479.png",
+   "height": 51.0,
+   "z": 0.07989409542505063,
+   "id": "v117"
+  },
+  {
+   "split": "train",
+   "ann_id": 7192,
+   "image": 2557,
+   "file": "set01_V003_lwir_I00739.png",
+   "height": 113,
+   "z": 0.8545977225477637,
+   "stratum": "train_band3",
+   "id": "v118"
+  },
+  {
+   "split": "test",
+   "stratum": "test_high_detected",
+   "image": 1796,
+   "gt_index": 1,
+   "file": "set10_V000_lwir_I03339.png",
+   "height": 37.0,
+   "z": 1.8722251184606347,
+   "id": "v119"
+  },
+  {
+   "split": "train",
+   "ann_id": 22403,
+   "image": 7561,
+   "file": "set05_V000_lwir_I02325.png",
+   "height": 99,
+   "z": 0.35547670485366967,
+   "stratum": "train_band2",
+   "id": "v120"
+  },
+  {
+   "split": "train",
+   "ann_id": 5720,
+   "image": 2146,
+   "file": "set01_V001_lwir_I00091.png",
+   "height": 98,
+   "z": 0.017935254680885804,
+   "stratum": "train_band1",
+   "id": "v121"
+  },
+  {
+   "split": "train",
+   "ann_id": 7472,
+   "image": 2624,
+   "file": "set01_V003_lwir_I00873.png",
+   "height": 132,
+   "z": 0.17264836407629036,
+   "stratum": "train_band1",
+   "id": "v122"
+  },
+  {
+   "split": "train",
+   "ann_id": 2133,
+   "image": 968,
+   "file": "set00_V004_lwir_I01711.png",
+   "height": 84,
+   "z": 0.7913749517663915,
+   "stratum": "train_band3",
+   "id": "v123"
+  },
+  {
+   "split": "train",
+   "ann_id": 6708,
+   "image": 2374,
+   "file": "set01_V001_lwir_I00821.png",
+   "height": 32,
+   "z": 0.36068704274037566,
+   "stratum": "train_band2",
+   "id": "v124"
+  },
+  {
+   "split": "train",
+   "ann_id": 19895,
+   "image": 6877,
+   "file": "set04_V001_lwir_I03049.png",
+   "height": 73,
+   "z": 1.000830501960306,
+   "stratum": "train_band4",
+   "id": "v125"
+  },
+  {
+   "split": "train",
+   "ann_id": 19334,
+   "image": 6633,
+   "file": "set04_V001_lwir_I01631.png",
+   "height": 32,
+   "z": 1.2137814764119124,
+   "stratum": "train_band4",
+   "id": "v126"
+  },
+  {
+   "split": "train",
+   "ann_id": 10301,
+   "image": 3712,
+   "file": "set02_V001_lwir_I01817.png",
+   "height": 52,
+   "z": -0.07261040683085691,
+   "stratum": "train_band0",
+   "id": "v127"
+  },
+  {
+   "split": "test",
+   "stratum": "test_high_detected",
+   "image": 1630,
+   "gt_index": 1,
+   "file": "set10_V000_lwir_I00019.png",
+   "height": 40.0,
+   "z": 1.1994129754046798,
+   "id": "v128"
+  },
+  {
+   "split": "train",
+   "ann_id": 9078,
+   "image": 3275,
+   "file": "set02_V001_lwir_I00151.png",
+   "height": 70,
+   "z": 0.12653644725407345,
+   "stratum": "train_band1",
+   "id": "v129"
+  },
+  {
+   "split": "train",
+   "ann_id": 1096,
+   "image": 635,
+   "file": "set00_V003_lwir_I00383.png",
+   "height": 58,
+   "z": 0.37981082915168,
+   "stratum": "train_band2",
+   "id": "v130"
+  },
+  {
+   "split": "train",
+   "ann_id": 19484,
+   "image": 6696,
+   "file": "set04_V001_lwir_I01757.png",
+   "height": 111,
+   "z": 0.457654404548809,
+   "stratum": "train_band2",
+   "id": "v131"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 38,
+   "gt_index": 0,
+   "file": "set06_V000_lwir_I00779.png",
+   "height": 59.0,
+   "z": 0.10383807539397048,
+   "id": "v132"
+  },
+  {
+   "split": "train",
+   "ann_id": 4504,
+   "image": 1844,
+   "file": "set01_V000_lwir_I01643.png",
+   "height": 146,
+   "z": -0.17656517567528,
+   "stratum": "train_band0",
+   "id": "v133"
+  },
+  {
+   "split": "train",
+   "ann_id": 18756,
+   "image": 6461,
+   "file": "set04_V001_lwir_I01287.png",
+   "height": 95,
+   "z": 1.0607901817704082,
+   "stratum": "train_band4",
+   "id": "v134"
+  },
+  {
+   "split": "train",
+   "ann_id": 5549,
+   "image": 2121,
+   "file": "set01_V001_lwir_I00041.png",
+   "height": 72,
+   "z": 1.2199747361977715,
+   "stratum": "train_band4",
+   "id": "v135"
+  },
+  {
+   "split": "train",
+   "ann_id": 15986,
+   "image": 5556,
+   "file": "set03_V001_lwir_I00623.png",
+   "height": 225,
+   "z": 0.16301560798281683,
+   "stratum": "train_band1",
+   "id": "v136"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_detected",
+   "image": 1326,
+   "gt_index": 4,
+   "file": "set08_V001_lwir_I02899.png",
+   "height": 66.0,
+   "z": 0.06344702786991838,
+   "id": "v137"
+  },
+  {
+   "split": "train",
+   "ann_id": 13009,
+   "image": 4641,
+   "file": "set02_V004_lwir_I00719.png",
+   "height": 97,
+   "z": 0.28793131493974305,
+   "stratum": "train_band1",
+   "id": "v138"
+  },
+  {
+   "split": "train",
+   "ann_id": 7222,
+   "image": 2563,
+   "file": "set01_V003_lwir_I00751.png",
+   "height": 105,
+   "z": 0.8561094118804344,
+   "stratum": "train_band3",
+   "id": "v139"
+  },
+  {
+   "split": "train",
+   "ann_id": 21496,
+   "image": 7359,
+   "file": "set05_V000_lwir_I01525.png",
+   "height": 93,
+   "z": 1.1069328284791253,
+   "stratum": "train_band4",
+   "id": "v140"
+  },
+  {
+   "split": "train",
+   "ann_id": 17031,
+   "image": 5923,
+   "file": "set04_V000_lwir_I01777.png",
+   "height": 56,
+   "z": 0.22371722461624755,
+   "stratum": "train_band1",
+   "id": "v141"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_detected",
+   "image": 1325,
+   "gt_index": 5,
+   "file": "set08_V001_lwir_I02879.png",
+   "height": 61.0,
+   "z": -0.06464986849102844,
+   "id": "v142"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_detected",
+   "image": 908,
+   "gt_index": 0,
+   "file": "set07_V001_lwir_I02679.png",
+   "height": 40.0,
+   "z": 0.2159327766500944,
+   "id": "v143"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 1517,
+   "gt_index": 2,
+   "file": "set09_V000_lwir_I01259.png",
+   "height": 30.0,
+   "z": 0.1709129137638223,
+   "id": "v144"
+  },
+  {
+   "split": "train",
+   "ann_id": 1304,
+   "image": 687,
+   "file": "set00_V003_lwir_I00621.png",
+   "height": 57,
+   "z": 0.5765941387569954,
+   "stratum": "train_band2",
+   "id": "v145"
+  },
+  {
+   "split": "train",
+   "ann_id": 15886,
+   "image": 5531,
+   "file": "set03_V001_lwir_I00573.png",
+   "height": 74,
+   "z": 0.9452610023958513,
+   "stratum": "train_band4",
+   "id": "v146"
+  },
+  {
+   "split": "train",
+   "ann_id": 1780,
+   "image": 807,
+   "file": "set00_V004_lwir_I00781.png",
+   "height": 48,
+   "z": 0.7932873556744984,
+   "stratum": "train_band3",
+   "id": "v147"
+  },
+  {
+   "split": "train",
+   "ann_id": 11615,
+   "image": 4146,
+   "file": "set02_V002_lwir_I01313.png",
+   "height": 72,
+   "z": 0.24814368298773207,
+   "stratum": "train_band1",
+   "id": "v148"
+  },
+  {
+   "split": "train",
+   "ann_id": 6977,
+   "image": 2500,
+   "file": "set01_V003_lwir_I00621.png",
+   "height": 67,
+   "z": 0.792019299333128,
+   "stratum": "train_band3",
+   "id": "v149"
+  },
+  {
+   "split": "train",
+   "ann_id": 2623,
+   "image": 1232,
+   "file": "set00_V007_lwir_I00205.png",
+   "height": 48,
+   "z": 0.9981852817833737,
+   "stratum": "train_band4",
+   "id": "v150"
+  },
+  {
+   "split": "test",
+   "stratum": "test_high_detected",
+   "image": 1310,
+   "gt_index": 0,
+   "file": "set08_V001_lwir_I02579.png",
+   "height": 67.0,
+   "z": 1.0958934937180795,
+   "id": "v151"
+  },
+  {
+   "split": "train",
+   "ann_id": 19373,
+   "image": 6646,
+   "file": "set04_V001_lwir_I01657.png",
+   "height": 31,
+   "z": 1.3439751834633247,
+   "stratum": "train_band4",
+   "id": "v152"
+  },
+  {
+   "split": "train",
+   "ann_id": 11978,
+   "image": 4228,
+   "file": "set02_V003_lwir_I00125.png",
+   "height": 110,
+   "z": -0.4568977166166594,
+   "stratum": "train_band0",
+   "id": "v153"
+  },
+  {
+   "split": "train",
+   "ann_id": 18323,
+   "image": 6394,
+   "file": "set04_V001_lwir_I01153.png",
+   "height": 47,
+   "z": 0.5134053551405621,
+   "stratum": "train_band2",
+   "id": "v154"
+  },
+  {
+   "split": "train",
+   "ann_id": 8927,
+   "image": 3257,
+   "file": "set02_V001_lwir_I00115.png",
+   "height": 98,
+   "z": 0.5038317663420523,
+   "stratum": "train_band2",
+   "id": "v155"
+  },
+  {
+   "split": "train",
+   "ann_id": 21313,
+   "image": 7328,
+   "file": "set05_V000_lwir_I01463.png",
+   "height": 71,
+   "z": 0.6148798424075804,
+   "stratum": "train_band2",
+   "id": "v156"
+  },
+  {
+   "split": "train",
+   "ann_id": 17111,
+   "image": 5958,
+   "file": "set04_V000_lwir_I01847.png",
+   "height": 53,
+   "z": 0.2919478757634156,
+   "stratum": "train_band1",
+   "id": "v157"
+  },
+  {
+   "split": "train",
+   "ann_id": 9350,
+   "image": 3320,
+   "file": "set02_V001_lwir_I00241.png",
+   "height": 221,
+   "z": -0.1463996619571537,
+   "stratum": "train_band0",
+   "id": "v158"
+  },
+  {
+   "split": "train",
+   "ann_id": 21341,
+   "image": 7332,
+   "file": "set05_V000_lwir_I01471.png",
+   "height": 270,
+   "z": -0.3111538296870625,
+   "stratum": "train_band0",
+   "id": "v159"
+  },
+  {
+   "split": "train",
+   "ann_id": 1477,
+   "image": 712,
+   "file": "set00_V003_lwir_I00671.png",
+   "height": 40,
+   "z": -0.17365879255764438,
+   "stratum": "train_band0",
+   "id": "v160"
+  },
+  {
+   "split": "train",
+   "ann_id": 1945,
+   "image": 883,
+   "file": "set00_V004_lwir_I01221.png",
+   "height": 109,
+   "z": 0.265071855719616,
+   "stratum": "train_band1",
+   "id": "v161"
+  },
+  {
+   "split": "train",
+   "ann_id": 722,
+   "image": 349,
+   "file": "set00_V001_lwir_I01997.png",
+   "height": 41,
+   "z": 0.7925925469565841,
+   "stratum": "train_band3",
+   "id": "v162"
+  },
+  {
+   "split": "train",
+   "ann_id": 17921,
+   "image": 6176,
+   "file": "set04_V000_lwir_I02285.png",
+   "height": 58,
+   "z": 0.5867403405626969,
+   "stratum": "train_band2",
+   "id": "v163"
+  },
+  {
+   "split": "train",
+   "ann_id": 10236,
+   "image": 3702,
+   "file": "set02_V001_lwir_I01797.png",
+   "height": 42,
+   "z": 0.03454323769404444,
+   "stratum": "train_band1",
+   "id": "v164"
+  },
+  {
+   "split": "train",
+   "ann_id": 22426,
+   "image": 7572,
+   "file": "set05_V000_lwir_I02363.png",
+   "height": 123,
+   "z": 0.04666362224525123,
+   "stratum": "train_band1",
+   "id": "v165"
+  },
+  {
+   "split": "train",
+   "ann_id": 21426,
+   "image": 7348,
+   "file": "set05_V000_lwir_I01503.png",
+   "height": 136,
+   "z": 0.6618010211702173,
+   "stratum": "train_band3",
+   "id": "v166"
+  },
+  {
+   "split": "train",
+   "ann_id": 12101,
+   "image": 4272,
+   "file": "set02_V003_lwir_I00225.png",
+   "height": 46,
+   "z": 0.5206236936717699,
+   "stratum": "train_band2",
+   "id": "v167"
+  },
+  {
+   "split": "train",
+   "ann_id": 4324,
+   "image": 1816,
+   "file": "set01_V000_lwir_I01587.png",
+   "height": 115,
+   "z": 0.434568967599822,
+   "stratum": "train_band2",
+   "id": "v168"
+  },
+  {
+   "split": "train",
+   "ann_id": 17499,
+   "image": 6048,
+   "file": "set04_V000_lwir_I02029.png",
+   "height": 70,
+   "z": 0.9551308344560575,
+   "stratum": "train_band4",
+   "id": "v169"
+  },
+  {
+   "split": "train",
+   "ann_id": 8455,
+   "image": 3076,
+   "file": "set02_V000_lwir_I01365.png",
+   "height": 52,
+   "z": 0.5572930090211649,
+   "stratum": "train_band2",
+   "id": "v170"
+  },
+  {
+   "split": "train",
+   "ann_id": 3454,
+   "image": 1516,
+   "file": "set00_V008_lwir_I00257.png",
+   "height": 30,
+   "z": 1.2161808838613692,
+   "stratum": "train_band4",
+   "id": "v171"
+  },
+  {
+   "split": "test",
+   "stratum": "test_high_detected",
+   "image": 1316,
+   "gt_index": 12,
+   "file": "set08_V001_lwir_I02699.png",
+   "height": 65.0,
+   "z": 1.0686230733517756,
+   "id": "v172"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 1227,
+   "gt_index": 3,
+   "file": "set08_V001_lwir_I00919.png",
+   "height": 38.0,
+   "z": 0.046844124169967735,
+   "id": "v173"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 2078,
+   "gt_index": 5,
+   "file": "set11_V000_lwir_I00099.png",
+   "height": 76.0,
+   "z": 0.04371490547096946,
+   "id": "v174"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 88,
+   "gt_index": 0,
+   "file": "set06_V001_lwir_I00259.png",
+   "height": 38.0,
+   "z": 0.18862010690769024,
+   "id": "v175"
+  },
+  {
+   "split": "train",
+   "ann_id": 3249,
+   "image": 1467,
+   "file": "set00_V008_lwir_I00159.png",
+   "height": 44,
+   "z": 0.7236734773599511,
+   "stratum": "train_band3",
+   "id": "v176"
+  },
+  {
+   "split": "train",
+   "ann_id": 2425,
+   "image": 1127,
+   "file": "set00_V006_lwir_I00197.png",
+   "height": 48,
+   "z": 0.5325732185005714,
+   "stratum": "train_band2",
+   "id": "v177"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 610,
+   "gt_index": 1,
+   "file": "set06_V004_lwir_I02059.png",
+   "height": 44.0,
+   "z": 0.3190929069722565,
+   "id": "v178"
+  },
+  {
+   "split": "train",
+   "ann_id": 6249,
+   "image": 2304,
+   "file": "set01_V001_lwir_I00681.png",
+   "height": 51,
+   "z": 0.8327256621421518,
+   "stratum": "train_band3",
+   "id": "v179"
+  },
+  {
+   "split": "train",
+   "ann_id": 8408,
+   "image": 3060,
+   "file": "set02_V000_lwir_I01333.png",
+   "height": 43,
+   "z": 0.1622981664358392,
+   "stratum": "train_band1",
+   "id": "v180"
+  },
+  {
+   "split": "train",
+   "ann_id": 6021,
+   "image": 2271,
+   "file": "set01_V001_lwir_I00615.png",
+   "height": 42,
+   "z": 1.116146119747782,
+   "stratum": "train_band4",
+   "id": "v181"
+  },
+  {
+   "split": "train",
+   "ann_id": 12921,
+   "image": 4601,
+   "file": "set02_V004_lwir_I00513.png",
+   "height": 57,
+   "z": 0.2848810482921151,
+   "stratum": "train_band1",
+   "id": "v182"
+  },
+  {
+   "split": "train",
+   "ann_id": 7922,
+   "image": 2827,
+   "file": "set02_V000_lwir_I00423.png",
+   "height": 36,
+   "z": 1.2495802712148794,
+   "stratum": "train_band4",
+   "id": "v183"
+  },
+  {
+   "split": "train",
+   "ann_id": 5448,
+   "image": 2103,
+   "file": "set01_V001_lwir_I00005.png",
+   "height": 72,
+   "z": -0.28243934103357793,
+   "stratum": "train_band0",
+   "id": "v184"
+  },
+  {
+   "split": "train",
+   "ann_id": 14297,
+   "image": 5094,
+   "file": "set03_V000_lwir_I01265.png",
+   "height": 53,
+   "z": -0.13642689025827678,
+   "stratum": "train_band0",
+   "id": "v185"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_detected",
+   "image": 1195,
+   "gt_index": 0,
+   "file": "set08_V001_lwir_I00279.png",
+   "height": 78.0,
+   "z": -0.2744240449381369,
+   "id": "v186"
+  },
+  {
+   "split": "train",
+   "ann_id": 400,
+   "image": 191,
+   "file": "set00_V000_lwir_I01765.png",
+   "height": 61,
+   "z": -0.5249963292007395,
+   "stratum": "train_band0",
+   "id": "v187"
+  },
+  {
+   "split": "train",
+   "ann_id": 20618,
+   "image": 7190,
+   "file": "set05_V000_lwir_I01187.png",
+   "height": 116,
+   "z": 0.9720772911853612,
+   "stratum": "train_band4",
+   "id": "v188"
+  },
+  {
+   "split": "train",
+   "ann_id": 2122,
+   "image": 965,
+   "file": "set00_V004_lwir_I01705.png",
+   "height": 76,
+   "z": 0.5753034222512617,
+   "stratum": "train_band2",
+   "id": "v189"
+  },
+  {
+   "split": "train",
+   "ann_id": 21465,
+   "image": 7354,
+   "file": "set05_V000_lwir_I01515.png",
+   "height": 66,
+   "z": 1.2757371769504642,
+   "stratum": "train_band4",
+   "id": "v190"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 1363,
+   "gt_index": 1,
+   "file": "set08_V002_lwir_I00679.png",
+   "height": 38.0,
+   "z": -0.18650765593401908,
+   "id": "v191"
+  },
+  {
+   "split": "train",
+   "ann_id": 18011,
+   "image": 6221,
+   "file": "set04_V000_lwir_I02375.png",
+   "height": 58,
+   "z": 0.7561018159125628,
+   "stratum": "train_band3",
+   "id": "v192"
+  },
+  {
+   "split": "train",
+   "ann_id": 2997,
+   "image": 1362,
+   "file": "set00_V007_lwir_I00929.png",
+   "height": 46,
+   "z": 1.3209899010365578,
+   "stratum": "train_band4",
+   "id": "v193"
+  },
+  {
+   "split": "train",
+   "ann_id": 1650,
+   "image": 742,
+   "file": "set00_V003_lwir_I00731.png",
+   "height": 73,
+   "z": -0.013699515169524997,
+   "stratum": "train_band0",
+   "id": "v194"
+  },
+  {
+   "split": "train",
+   "ann_id": 12956,
+   "image": 4629,
+   "file": "set02_V004_lwir_I00695.png",
+   "height": 59,
+   "z": 0.09062174321911941,
+   "stratum": "train_band1",
+   "id": "v195"
+  },
+  {
+   "split": "train",
+   "ann_id": 5055,
+   "image": 1959,
+   "file": "set01_V000_lwir_I01873.png",
+   "height": 78,
+   "z": -0.07262005948978217,
+   "stratum": "train_band0",
+   "id": "v196"
+  },
+  {
+   "split": "train",
+   "ann_id": 10863,
+   "image": 3868,
+   "file": "set02_V002_lwir_I00333.png",
+   "height": 94,
+   "z": 0.5849034679121178,
+   "stratum": "train_band2",
+   "id": "v197"
+  },
+  {
+   "split": "train",
+   "ann_id": 12955,
+   "image": 4629,
+   "file": "set02_V004_lwir_I00695.png",
+   "height": 54,
+   "z": 0.15486103767972484,
+   "stratum": "train_band1",
+   "id": "v198"
+  },
+  {
+   "split": "train",
+   "ann_id": 12147,
+   "image": 4289,
+   "file": "set02_V003_lwir_I00261.png",
+   "height": 69,
+   "z": -0.3425682343015857,
+   "stratum": "train_band0",
+   "id": "v199"
+  },
+  {
+   "split": "train",
+   "ann_id": 4079,
+   "image": 1730,
+   "file": "set01_V000_lwir_I00153.png",
+   "height": 73,
+   "z": -0.35450008685666157,
+   "stratum": "train_band0",
+   "id": "v200"
+  },
+  {
+   "split": "train",
+   "ann_id": 699,
+   "image": 326,
+   "file": "set00_V001_lwir_I01711.png",
+   "height": 67,
+   "z": 1.203997405879604,
+   "stratum": "train_band4",
+   "id": "v201"
+  },
+  {
+   "split": "train",
+   "ann_id": 19832,
+   "image": 6857,
+   "file": "set04_V001_lwir_I03009.png",
+   "height": 51,
+   "z": 0.6187189521383984,
+   "stratum": "train_band2",
+   "id": "v202"
+  },
+  {
+   "split": "train",
+   "ann_id": 22130,
+   "image": 7461,
+   "file": "set05_V000_lwir_I01729.png",
+   "height": 241,
+   "z": 0.758962624888445,
+   "stratum": "train_band3",
+   "id": "v203"
+  },
+  {
+   "split": "test",
+   "stratum": "test_high_detected",
+   "image": 382,
+   "gt_index": 0,
+   "file": "set06_V003_lwir_I01779.png",
+   "height": 97.0,
+   "z": 1.469493711598055,
+   "id": "v204"
+  },
+  {
+   "split": "train",
+   "ann_id": 1604,
+   "image": 731,
+   "file": "set00_V003_lwir_I00709.png",
+   "height": 42,
+   "z": 0.24722785873798556,
+   "stratum": "train_band1",
+   "id": "v205"
+  },
+  {
+   "split": "train",
+   "ann_id": 15152,
+   "image": 5382,
+   "file": "set03_V001_lwir_I00173.png",
+   "height": 57,
+   "z": 1.4635017762949156,
+   "stratum": "train_band4",
+   "id": "v206"
+  },
+  {
+   "split": "train",
+   "ann_id": 16609,
+   "image": 5805,
+   "file": "set04_V000_lwir_I01259.png",
+   "height": 74,
+   "z": 0.29293177439152057,
+   "stratum": "train_band1",
+   "id": "v207"
+  },
+  {
+   "split": "train",
+   "ann_id": 7996,
+   "image": 2861,
+   "file": "set02_V000_lwir_I00491.png",
+   "height": 129,
+   "z": 0.2809632322373233,
+   "stratum": "train_band1",
+   "id": "v208"
+  },
+  {
+   "split": "train",
+   "ann_id": 5642,
+   "image": 2134,
+   "file": "set01_V001_lwir_I00067.png",
+   "height": 74,
+   "z": 0.17281813672350618,
+   "stratum": "train_band1",
+   "id": "v209"
+  },
+  {
+   "split": "train",
+   "ann_id": 7918,
+   "image": 2825,
+   "file": "set02_V000_lwir_I00419.png",
+   "height": 32,
+   "z": 1.2740857756996777,
+   "stratum": "train_band4",
+   "id": "v210"
+  },
+  {
+   "split": "train",
+   "ann_id": 3386,
+   "image": 1500,
+   "file": "set00_V008_lwir_I00225.png",
+   "height": 36,
+   "z": 0.7394753200315478,
+   "stratum": "train_band3",
+   "id": "v211"
+  },
+  {
+   "split": "train",
+   "ann_id": 21999,
+   "image": 7429,
+   "file": "set05_V000_lwir_I01665.png",
+   "height": 255,
+   "z": -0.2341661159284993,
+   "stratum": "train_band0",
+   "id": "v212"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_detected",
+   "image": 1150,
+   "gt_index": 2,
+   "file": "set08_V000_lwir_I01939.png",
+   "height": 135.0,
+   "z": 0.29613170998977995,
+   "id": "v213"
+  },
+  {
+   "split": "train",
+   "ann_id": 4083,
+   "image": 1734,
+   "file": "set01_V000_lwir_I00161.png",
+   "height": 85,
+   "z": -0.2944542671739252,
+   "stratum": "train_band0",
+   "id": "v214"
+  },
+  {
+   "split": "train",
+   "ann_id": 15492,
+   "image": 5435,
+   "file": "set03_V001_lwir_I00279.png",
+   "height": 82,
+   "z": 0.871191792876625,
+   "stratum": "train_band3",
+   "id": "v215"
+  },
+  {
+   "split": "train",
+   "ann_id": 16815,
+   "image": 5847,
+   "file": "set04_V000_lwir_I01343.png",
+   "height": 45,
+   "z": 0.8669605754562802,
+   "stratum": "train_band3",
+   "id": "v216"
+  },
+  {
+   "split": "train",
+   "ann_id": 13264,
+   "image": 4726,
+   "file": "set02_V004_lwir_I01219.png",
+   "height": 50,
+   "z": 1.5752202162983937,
+   "stratum": "train_band4",
+   "id": "v217"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_detected",
+   "image": 100,
+   "gt_index": 1,
+   "file": "set06_V001_lwir_I00499.png",
+   "height": 92.0,
+   "z": 0.1889035176132074,
+   "id": "v218"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_detected",
+   "image": 1381,
+   "gt_index": 3,
+   "file": "set08_V002_lwir_I01039.png",
+   "height": 108.0,
+   "z": 0.1186817535686561,
+   "id": "v219"
+  },
+  {
+   "split": "test",
+   "stratum": "test_high_detected",
+   "image": 1595,
+   "gt_index": 0,
+   "file": "set09_V000_lwir_I02819.png",
+   "height": 30.0,
+   "z": 1.66039512235952,
+   "id": "v220"
+  },
+  {
+   "split": "train",
+   "ann_id": 6331,
+   "image": 2317,
+   "file": "set01_V001_lwir_I00707.png",
+   "height": 44,
+   "z": 1.1211177841426594,
+   "stratum": "train_band4",
+   "id": "v221"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 1276,
+   "gt_index": 0,
+   "file": "set08_V001_lwir_I01899.png",
+   "height": 83.0,
+   "z": 0.12332903499375841,
+   "id": "v222"
+  },
+  {
+   "split": "train",
+   "ann_id": 1935,
+   "image": 878,
+   "file": "set00_V004_lwir_I01211.png",
+   "height": 87,
+   "z": 0.30541071017629146,
+   "stratum": "train_band1",
+   "id": "v223"
+  },
+  {
+   "split": "test",
+   "stratum": "test_high_detected",
+   "image": 1810,
+   "gt_index": 1,
+   "file": "set10_V000_lwir_I03619.png",
+   "height": 129.0,
+   "z": 1.5923075692526205,
+   "id": "v224"
+  },
+  {
+   "split": "test",
+   "stratum": "test_high_detected",
+   "image": 468,
+   "gt_index": 3,
+   "file": "set06_V003_lwir_I03499.png",
+   "height": 50.0,
+   "z": 1.3015349132665563,
+   "id": "v225"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_detected",
+   "image": 2119,
+   "gt_index": 3,
+   "file": "set11_V000_lwir_I00919.png",
+   "height": 246.0,
+   "z": 0.29793975285027835,
+   "id": "v226"
+  },
+  {
+   "split": "train",
+   "ann_id": 14203,
+   "image": 5040,
+   "file": "set03_V000_lwir_I01089.png",
+   "height": 105,
+   "z": 1.4024501095999236,
+   "stratum": "train_band4",
+   "id": "v227"
+  },
+  {
+   "split": "train",
+   "ann_id": 12849,
+   "image": 4582,
+   "file": "set02_V004_lwir_I00475.png",
+   "height": 58,
+   "z": 0.4502777128899624,
+   "stratum": "train_band2",
+   "id": "v228"
+  },
+  {
+   "split": "train",
+   "ann_id": 5870,
+   "image": 2205,
+   "file": "set01_V001_lwir_I00333.png",
+   "height": 124,
+   "z": -0.032814715265612686,
+   "stratum": "train_band0",
+   "id": "v229"
+  },
+  {
+   "split": "train",
+   "ann_id": 6009,
+   "image": 2269,
+   "file": "set01_V001_lwir_I00611.png",
+   "height": 34,
+   "z": -0.127676788800421,
+   "stratum": "train_band0",
+   "id": "v230"
+  },
+  {
+   "split": "train",
+   "ann_id": 13381,
+   "image": 4771,
+   "file": "set03_V000_lwir_I00105.png",
+   "height": 58,
+   "z": 0.9831146871436662,
+   "stratum": "train_band4",
+   "id": "v231"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_detected",
+   "image": 1454,
+   "gt_index": 0,
+   "file": "set08_V002_lwir_I02499.png",
+   "height": 80.0,
+   "z": 0.1403364968271706,
+   "id": "v232"
+  },
+  {
+   "split": "train",
+   "ann_id": 2233,
+   "image": 1043,
+   "file": "set00_V005_lwir_I01131.png",
+   "height": 101,
+   "z": -0.5872248195910489,
+   "stratum": "train_band0",
+   "id": "v233"
+  },
+  {
+   "split": "train",
+   "ann_id": 14110,
+   "image": 5007,
+   "file": "set03_V000_lwir_I01023.png",
+   "height": 55,
+   "z": 2.339713998587587,
+   "stratum": "train_band4",
+   "id": "v234"
+  },
+  {
+   "split": "train",
+   "ann_id": 3429,
+   "image": 1510,
+   "file": "set00_V008_lwir_I00245.png",
+   "height": 36,
+   "z": 0.8497373818716409,
+   "stratum": "train_band3",
+   "id": "v235"
+  },
+  {
+   "split": "train",
+   "ann_id": 14843,
+   "image": 5342,
+   "file": "set03_V001_lwir_I00093.png",
+   "height": 40,
+   "z": 0.28324331706723543,
+   "stratum": "train_band1",
+   "id": "v236"
+  },
+  {
+   "split": "train",
+   "ann_id": 17114,
+   "image": 5960,
+   "file": "set04_V000_lwir_I01851.png",
+   "height": 57,
+   "z": 0.48940674138752277,
+   "stratum": "train_band2",
+   "id": "v237"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_detected",
+   "image": 0,
+   "gt_index": 0,
+   "file": "set06_V000_lwir_I00019.png",
+   "height": 50.0,
+   "z": 0.13332586916118028,
+   "id": "v238"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 302,
+   "gt_index": 0,
+   "file": "set06_V003_lwir_I00179.png",
+   "height": 43.0,
+   "z": 0.19382693817702454,
+   "id": "v239"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 1319,
+   "gt_index": 9,
+   "file": "set08_V001_lwir_I02759.png",
+   "height": 60.0,
+   "z": -0.16292718758645416,
+   "id": "v240"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 369,
+   "gt_index": 2,
+   "file": "set06_V003_lwir_I01519.png",
+   "height": 49.0,
+   "z": 0.02880455279429707,
+   "id": "v241"
+  },
+  {
+   "split": "train",
+   "ann_id": 4404,
+   "image": 1829,
+   "file": "set01_V000_lwir_I01613.png",
+   "height": 146,
+   "z": -0.2084731759715534,
+   "stratum": "train_band0",
+   "id": "v242"
+  },
+  {
+   "split": "train",
+   "ann_id": 9158,
+   "image": 3287,
+   "file": "set02_V001_lwir_I00175.png",
+   "height": 79,
+   "z": 0.3367658365769189,
+   "stratum": "train_band2",
+   "id": "v243"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 1275,
+   "gt_index": 0,
+   "file": "set08_V001_lwir_I01879.png",
+   "height": 73.0,
+   "z": 0.10936037675086985,
+   "id": "v244"
+  },
+  {
+   "split": "train",
+   "ann_id": 5692,
+   "image": 2142,
+   "file": "set01_V001_lwir_I00083.png",
+   "height": 90,
+   "z": 0.20716592256455474,
+   "stratum": "train_band1",
+   "id": "v245"
+  },
+  {
+   "split": "train",
+   "ann_id": 6581,
+   "image": 2357,
+   "file": "set01_V001_lwir_I00787.png",
+   "height": 56,
+   "z": 0.3335060461328797,
+   "stratum": "train_band2",
+   "id": "v246"
+  },
+  {
+   "split": "train",
+   "ann_id": 13483,
+   "image": 4796,
+   "file": "set03_V000_lwir_I00155.png",
+   "height": 80,
+   "z": 0.6272530185332342,
+   "stratum": "train_band3",
+   "id": "v247"
+  },
+  {
+   "split": "train",
+   "ann_id": 8780,
+   "image": 3232,
+   "file": "set02_V001_lwir_I00065.png",
+   "height": 88,
+   "z": -0.15821766606662507,
+   "stratum": "train_band0",
+   "id": "v248"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 1368,
+   "gt_index": 2,
+   "file": "set08_V002_lwir_I00779.png",
+   "height": 42.0,
+   "z": -0.1665380621051481,
+   "id": "v249"
+  },
+  {
+   "split": "train",
+   "ann_id": 9187,
+   "image": 3290,
+   "file": "set02_V001_lwir_I00181.png",
+   "height": 189,
+   "z": -0.12062496751204796,
+   "stratum": "train_band0",
+   "id": "v250"
+  },
+  {
+   "split": "train",
+   "ann_id": 6393,
+   "image": 2326,
+   "file": "set01_V001_lwir_I00725.png",
+   "height": 47,
+   "z": 1.1468943098776467,
+   "stratum": "train_band4",
+   "id": "v251"
+  },
+  {
+   "split": "train",
+   "ann_id": 6084,
+   "image": 2281,
+   "file": "set01_V001_lwir_I00635.png",
+   "height": 46,
+   "z": 0.7075068932446261,
+   "stratum": "train_band3",
+   "id": "v252"
+  },
+  {
+   "split": "train",
+   "ann_id": 18949,
+   "image": 6497,
+   "file": "set04_V001_lwir_I01359.png",
+   "height": 99,
+   "z": 0.8434134055419628,
+   "stratum": "train_band3",
+   "id": "v253"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_detected",
+   "image": 1350,
+   "gt_index": 4,
+   "file": "set08_V002_lwir_I00419.png",
+   "height": 87.0,
+   "z": 0.2485742330670324,
+   "id": "v254"
+  },
+  {
+   "split": "test",
+   "stratum": "test_high_detected",
+   "image": 2185,
+   "gt_index": 1,
+   "file": "set11_V001_lwir_I00219.png",
+   "height": 65.0,
+   "z": 1.188195948022816,
+   "id": "v255"
+  },
+  {
+   "split": "test",
+   "stratum": "test_low_missed",
+   "image": 1034,
+   "gt_index": 2,
+   "file": "set07_V002_lwir_I01199.png",
+   "height": 38.0,
+   "z": -0.10404656631456324,
+   "id": "v256"
+  },
+  {
+   "split": "train",
+   "ann_id": 9715,
+   "image": 3497,
+   "file": "set02_V001_lwir_I00705.png",
+   "height": 45,
+   "z": 0.5447210295432185,
+   "stratum": "train_band2",
+   "id": "v257"
+  },
+  {
+   "split": "train",
+   "ann_id": 1016,
+   "image": 581,
+   "file": "set00_V002_lwir_I02157.png",
+   "height": 84,
+   "z": 0.636631059967346,
+   "stratum": "train_band3",
+   "id": "v258"
+  },
+  {
+   "split": "train",
+   "ann_id": 16577,
+   "image": 5793,
+   "file": "set04_V000_lwir_I01217.png",
+   "height": 92,
+   "z": -0.37909209263319443,
+   "stratum": "train_band0",
+   "id": "v259"
+  }
+ ],
+ "test_edges": {
+  "q1": 0.3226804513770249,
+  "q3": 0.9419458822354908
+ },
+ "bands": [
+  [
+   -1000000000.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.32
+  ],
+  [
+   0.32,
+   0.62
+  ],
+  [
+   0.62,
+   0.94
+  ],
+  [
+   0.94,
+   1000000000.0
+  ]
+ ],
+ "train_pool_size": 22332
+}
