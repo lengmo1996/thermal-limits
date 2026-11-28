@@ -1,0 +1,12 @@
+# Normalize line endings of source and documentation files.
+* text=auto
+
+# The data files are listed in SHA256SUMS.txt and must stay byte-identical on every
+# platform, so git never converts their line endings.
+/predictions/** -text
+/audit/** -text
+/release/** -text
+/subsets/** -text
+/checkpoints_info/** -text
+/SHA256SUMS.txt -text
+*.npz binary
