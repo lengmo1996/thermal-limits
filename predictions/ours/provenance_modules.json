@@ -1,0 +1,405 @@
+{
+  "flir_contrast_v2_s2.npz": {
+    "arm": "flir_contrast_v2",
+    "check_override": "cached on the RTX 2080 Ti; the metric check exceeded the preset tolerance, and the differences are recorded in metric_difference",
+    "config": "flir_contrast_v2.py",
+    "detections": 129417,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": true,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 1366,
+    "metric_check_passed": false,
+    "metric_difference": {
+      "AP": 0.0005049075384206958,
+      "AP50": 8.977739007320906e-05,
+      "AP75": -0.014154124775302535
+    },
+    "note": "cached on the RTX 2080 Ti; seeds 0 and 1 of this arm were cached on an RTX 3090",
+    "seed": 2
+  },
+  "flir_p2_wavelet_s2.npz": {
+    "arm": "flir_p2_wavelet",
+    "check_override": "cached on the RTX 2080 Ti; the metric check exceeded the preset tolerance, and the differences are recorded in metric_difference",
+    "config": "flir_p2_wavelet.py",
+    "detections": 134136,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": true,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 1366,
+    "metric_check_passed": false,
+    "metric_difference": {
+      "AP": 0.0076856540432004294,
+      "AP50": 0.001446901402914591,
+      "AP75": 0.010626169130894425
+    },
+    "note": "cached on the RTX 2080 Ti; seeds 0 and 1 of this arm were cached on an RTX 3090",
+    "seed": 2
+  },
+  "flir_polarity_local_s1.npz": {
+    "arm": "flir_polarity_local",
+    "check_override": null,
+    "config": "flir_polarity_local.py",
+    "detections": 128842,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": true,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 1366,
+    "metric_check_passed": true,
+    "metric_difference": {
+      "AP": -3.0791679250796733e-07,
+      "AP50": 0.0,
+      "AP75": 0.0
+    },
+    "note": "cached on the RTX 2080 Ti; seeds 0 and 1 of this arm were cached on an RTX 3090",
+    "seed": 1
+  },
+  "flir_polarity_local_s2.npz": {
+    "arm": "flir_polarity_local",
+    "check_override": null,
+    "config": "flir_polarity_local.py",
+    "detections": 129183,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": true,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 1366,
+    "metric_check_passed": true,
+    "metric_difference": {
+      "AP": -3.0791679250796733e-07,
+      "AP50": 0.0,
+      "AP75": 0.0
+    },
+    "note": "cached on the RTX 2080 Ti; seeds 0 and 1 of this arm were cached on an RTX 3090",
+    "seed": 2
+  },
+  "flir_wavelet_s2.npz": {
+    "arm": "flir_wavelet",
+    "check_override": "cached on the RTX 2080 Ti; the metric check exceeded the preset tolerance, and the differences are recorded in metric_difference",
+    "config": "flir_wavelet.py",
+    "detections": 129042,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": true,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 1366,
+    "metric_check_passed": false,
+    "metric_difference": {
+      "AP": -0.002153306869551841,
+      "AP50": -0.0397934765748289,
+      "AP75": 0.009448668465026344
+    },
+    "note": "cached on the RTX 2080 Ti; seeds 0 and 1 of this arm were cached on an RTX 3090",
+    "seed": 2
+  },
+  "kaist_contrast_v2_s2.npz": {
+    "arm": "kaist_contrast_v2",
+    "check_override": "cached on the RTX 2080 Ti; the metric check exceeded the preset tolerance, and the differences are recorded in metric_difference",
+    "config": "kaist_contrast_v2.py",
+    "detections": 26732,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": true,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 2252,
+    "metric_check_passed": false,
+    "metric_difference": {
+      "AP": 0.004574971733184441,
+      "AP50": 0.026602509601971747,
+      "AP75": 0.011182720774829846,
+      "MR_R": 0.02358198298071912,
+      "MR_R_day": -0.04523116070491895,
+      "MR_R_night": 0.0,
+      "MR_all": -0.017025553450402242
+    },
+    "note": "cached on the RTX 2080 Ti; seeds 0 and 1 of this arm were cached on an RTX 3090",
+    "seed": 2
+  },
+  "kaist_focus_s0.npz": {
+    "arm": "kaist_focus",
+    "check_override": null,
+    "config": "kaist_focus.py",
+    "detections": 26213,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": true,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 2252,
+    "metric_check": null,
+    "metric_check_passed": null,
+    "metric_difference": null,
+    "note": "all seeds of this arm cached on this GPU model",
+    "seed": 0
+  },
+  "kaist_focus_s1.npz": {
+    "arm": "kaist_focus",
+    "check_override": null,
+    "config": "kaist_focus.py",
+    "detections": 25539,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": true,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 2252,
+    "metric_check": null,
+    "metric_check_passed": null,
+    "metric_difference": null,
+    "note": "all seeds of this arm cached on this GPU model",
+    "seed": 1
+  },
+  "kaist_focus_s2.npz": {
+    "arm": "kaist_focus",
+    "check_override": null,
+    "config": "kaist_focus.py",
+    "detections": 25445,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": true,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 2252,
+    "metric_check": null,
+    "metric_check_passed": null,
+    "metric_difference": null,
+    "note": "all seeds of this arm cached on this GPU model",
+    "seed": 2
+  },
+  "kaist_infodrop_s0.npz": {
+    "arm": "kaist_infodrop",
+    "check_override": null,
+    "config": "kaist_infodrop.py",
+    "detections": 28108,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": true,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 2252,
+    "metric_check": null,
+    "metric_check_passed": null,
+    "metric_difference": null,
+    "note": "all seeds of this arm cached on this GPU model",
+    "seed": 0
+  },
+  "kaist_infodrop_s1.npz": {
+    "arm": "kaist_infodrop",
+    "check_override": null,
+    "config": "kaist_infodrop.py",
+    "detections": 28882,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": true,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 2252,
+    "metric_check": null,
+    "metric_check_passed": null,
+    "metric_difference": null,
+    "note": "all seeds of this arm cached on this GPU model",
+    "seed": 1
+  },
+  "kaist_infodrop_s2.npz": {
+    "arm": "kaist_infodrop",
+    "check_override": null,
+    "config": "kaist_infodrop.py",
+    "detections": 29283,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": true,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 2252,
+    "metric_check": null,
+    "metric_check_passed": null,
+    "metric_difference": null,
+    "note": "all seeds of this arm cached on this GPU model",
+    "seed": 2
+  },
+  "kaist_p2_wavelet_s2.npz": {
+    "arm": "kaist_p2_wavelet",
+    "check_override": "cached on the RTX 2080 Ti; the metric check exceeded the preset tolerance, and the differences are recorded in metric_difference",
+    "config": "kaist_p2_wavelet.py",
+    "detections": 30996,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": true,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 2252,
+    "metric_check_passed": false,
+    "metric_difference": {
+      "AP": 0.009027577833432332,
+      "AP50": -0.013659086308877022,
+      "AP75": -0.00657162974668779,
+      "MR_R": -0.007572400845159422,
+      "MR_R_day": 0.005425645126273082,
+      "MR_R_night": 0.0,
+      "MR_all": 0.012488485503446611
+    },
+    "note": "cached on the RTX 2080 Ti; seeds 0 and 1 of this arm were cached on an RTX 3090",
+    "seed": 2
+  },
+  "kaist_polarity_local_s2.npz": {
+    "arm": "kaist_polarity_local",
+    "check_override": null,
+    "config": "kaist_polarity_local.py",
+    "detections": 36191,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": true,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 2252,
+    "metric_check_passed": true,
+    "metric_difference": {
+      "AP": 1.4909354590031398e-05,
+      "AP50": 0.00017538946758577367,
+      "AP75": -2.6823341556792e-06,
+      "MR_R": 0.0,
+      "MR_R_day": 0.0,
+      "MR_R_night": 0.0,
+      "MR_all": 0.0
+    },
+    "note": "cached on the RTX 2080 Ti; seeds 0 and 1 of this arm were cached on an RTX 3090",
+    "seed": 2
+  },
+  "kaist_rank_s0.npz": {
+    "arm": "kaist_rank",
+    "check_override": null,
+    "config": "kaist_rank.py",
+    "detections": 34212,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": true,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 2252,
+    "metric_check": null,
+    "metric_check_passed": null,
+    "metric_difference": null,
+    "note": "all seeds of this arm cached on this GPU model",
+    "seed": 0
+  },
+  "kaist_rank_s1.npz": {
+    "arm": "kaist_rank",
+    "check_override": null,
+    "config": "kaist_rank.py",
+    "detections": 28486,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": true,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 2252,
+    "metric_check": null,
+    "metric_check_passed": null,
+    "metric_difference": null,
+    "note": "all seeds of this arm cached on this GPU model",
+    "seed": 1
+  },
+  "kaist_rank_s2.npz": {
+    "arm": "kaist_rank",
+    "check_override": null,
+    "config": "kaist_rank.py",
+    "detections": 25711,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": true,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 2252,
+    "metric_check": null,
+    "metric_check_passed": null,
+    "metric_difference": null,
+    "note": "all seeds of this arm cached on this GPU model",
+    "seed": 2
+  },
+  "kaist_wavelet_s2.npz": {
+    "arm": "kaist_wavelet",
+    "check_override": null,
+    "config": "kaist_wavelet.py",
+    "detections": 24997,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": true,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 2252,
+    "metric_check_passed": true,
+    "metric_difference": {
+      "AP": 0.006353278212785085,
+      "AP50": -0.009274568545052375,
+      "AP75": 0.0003401084263714438,
+      "MR_R": 0.003437748521061934,
+      "MR_R_day": -0.023214763988409715,
+      "MR_R_night": 0.008582220697384457,
+      "MR_all": 0.0027699485909948862
+    },
+    "note": "cached on the RTX 2080 Ti; seeds 0 and 1 of this arm were cached on an RTX 3090",
+    "seed": 2
+  }
+}

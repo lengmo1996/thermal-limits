@@ -1,0 +1,340 @@
+{
+  "flir_frcnn_noP2_s2.npz": {
+    "arm": "flir_frcnn_noP2",
+    "check_override": {
+      "elementwise_check_failed": [
+        "frcnn"
+      ],
+      "metric_difference": {
+        "frcnn": {
+          "AP": -0.009913314809285367,
+          "AP50": 0.012657861431307538,
+          "AP75": -0.04187311681946326,
+          "MR_R": -0.0034943199248260726,
+          "MR_R_day": 0.008203881473210828,
+          "MR_R_night": -0.029183198730885707,
+          "MR_all": -0.020279577919161795
+        }
+      },
+      "reason": "the additional runs were cached on the RTX 2080 Ti"
+    },
+    "config": "flir_frcnn_noP2.py",
+    "detections": 14718,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": false,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 1366,
+    "run": "s2"
+  },
+  "kaist_IR_s0rep_v1.npz": {
+    "arm": "kaist_IR_rerun",
+    "check_override": {
+      "elementwise_check_failed": [
+        "vfnet_kaist"
+      ],
+      "metric_difference": {
+        "vfnet_kaist": {
+          "AP": -0.0014538620393871327,
+          "AP50": -0.008051472102465596,
+          "AP75": 0.008673496258207791,
+          "MR_R": 0.04231881919241687,
+          "MR_R_day": 0.10913766584938855,
+          "MR_R_night": 0.0,
+          "MR_all": 0.021510959876849256
+        }
+      },
+      "reason": "the additional runs were cached on the RTX 2080 Ti"
+    },
+    "config": "kaist_baseline.py",
+    "detections": 25913,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": false,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 2252,
+    "run": "s0rep_v1"
+  },
+  "kaist_IR_s0rep_v2.npz": {
+    "arm": "kaist_IR_rerun",
+    "check_override": {
+      "elementwise_check_failed": [
+        "vfnet_kaist"
+      ],
+      "metric_difference": {
+        "vfnet_kaist": {
+          "AP": -0.0014538620393871327,
+          "AP50": -0.008051472102465596,
+          "AP75": 0.008673496258207791,
+          "MR_R": 0.04231881919241687,
+          "MR_R_day": 0.10913766584938855,
+          "MR_R_night": 0.0,
+          "MR_all": 0.021510959876849256
+        }
+      },
+      "reason": "the additional runs were cached on the RTX 2080 Ti"
+    },
+    "config": "kaist_baseline.py",
+    "detections": 22998,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": false,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 2252,
+    "run": "s0rep_v2"
+  },
+  "kaist_frcnn_noP2_s2.npz": {
+    "arm": "kaist_frcnn_noP2",
+    "check_override": {
+      "elementwise_check_failed": [
+        "frcnn"
+      ],
+      "metric_difference": {
+        "frcnn": {
+          "AP": -0.009913314809285367,
+          "AP50": 0.012657861431307538,
+          "AP75": -0.04187311681946326,
+          "MR_R": -0.0034943199248260726,
+          "MR_R_day": 0.008203881473210828,
+          "MR_R_night": -0.029183198730885707,
+          "MR_all": -0.020279577919161795
+        }
+      },
+      "reason": "the additional runs were cached on the RTX 2080 Ti"
+    },
+    "config": "kaist_frcnn_noP2.py",
+    "detections": 5153,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": false,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 2252,
+    "run": "s2"
+  },
+  "llvip_dino_s0.npz": {
+    "arm": "llvip_dino",
+    "check_override": {
+      "elementwise_check_failed": [
+        "dino"
+      ],
+      "metric_difference": {
+        "dino": {
+          "AP": 0.008672473813099657,
+          "AP50": 0.02437011007094725,
+          "AP75": -0.03162658960351905
+        }
+      },
+      "reason": "the additional runs were cached on the RTX 2080 Ti"
+    },
+    "config": "llvip_dino.py",
+    "detections": 1038900,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": false,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 3463,
+    "run": "s0"
+  },
+  "llvip_dino_s1.npz": {
+    "arm": "llvip_dino",
+    "check_override": {
+      "elementwise_check_failed": [
+        "dino"
+      ],
+      "metric_difference": {
+        "dino": {
+          "AP": 0.008672473813099657,
+          "AP50": 0.02437011007094725,
+          "AP75": -0.03162658960351905
+        }
+      },
+      "reason": "the additional runs were cached on the RTX 2080 Ti"
+    },
+    "config": "llvip_dino.py",
+    "detections": 1038900,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": false,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 3463,
+    "run": "s1"
+  },
+  "llvip_dino_s2.npz": {
+    "arm": "llvip_dino",
+    "check_override": {
+      "elementwise_check_failed": [
+        "dino"
+      ],
+      "metric_difference": {
+        "dino": {
+          "AP": 0.008672473813099657,
+          "AP50": 0.02437011007094725,
+          "AP75": -0.03162658960351905
+        }
+      },
+      "reason": "the additional runs were cached on the RTX 2080 Ti"
+    },
+    "config": "llvip_dino.py",
+    "detections": 1038900,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": false,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 3463,
+    "run": "s2"
+  },
+  "llvip_frcnn_s0.npz": {
+    "arm": "llvip_frcnn",
+    "check_override": {
+      "elementwise_check_failed": [
+        "frcnn"
+      ],
+      "metric_difference": {
+        "frcnn": {
+          "AP": -0.009913314809285367,
+          "AP50": 0.012657861431307538,
+          "AP75": -0.04187311681946326,
+          "MR_R": -0.0034943199248260726,
+          "MR_R_day": 0.008203881473210828,
+          "MR_R_night": -0.029183198730885707,
+          "MR_all": -0.020279577919161795
+        }
+      },
+      "reason": "the additional runs were cached on the RTX 2080 Ti"
+    },
+    "config": "llvip_frcnn.py",
+    "detections": 10884,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": false,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 3463,
+    "run": "s0"
+  },
+  "llvip_frcnn_s1.npz": {
+    "arm": "llvip_frcnn",
+    "check_override": {
+      "elementwise_check_failed": [
+        "frcnn"
+      ],
+      "metric_difference": {
+        "frcnn": {
+          "AP": -0.009913314809285367,
+          "AP50": 0.012657861431307538,
+          "AP75": -0.04187311681946326,
+          "MR_R": -0.0034943199248260726,
+          "MR_R_day": 0.008203881473210828,
+          "MR_R_night": -0.029183198730885707,
+          "MR_all": -0.020279577919161795
+        }
+      },
+      "reason": "the additional runs were cached on the RTX 2080 Ti"
+    },
+    "config": "llvip_frcnn.py",
+    "detections": 10735,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": false,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 3463,
+    "run": "s1"
+  },
+  "llvip_frcnn_s2.npz": {
+    "arm": "llvip_frcnn",
+    "check_override": {
+      "elementwise_check_failed": [
+        "frcnn"
+      ],
+      "metric_difference": {
+        "frcnn": {
+          "AP": -0.009913314809285367,
+          "AP50": 0.012657861431307538,
+          "AP75": -0.04187311681946326,
+          "MR_R": -0.0034943199248260726,
+          "MR_R_day": 0.008203881473210828,
+          "MR_R_night": -0.029183198730885707,
+          "MR_all": -0.020279577919161795
+        }
+      },
+      "reason": "the additional runs were cached on the RTX 2080 Ti"
+    },
+    "config": "llvip_frcnn.py",
+    "detections": 10698,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": false,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 3463,
+    "run": "s2"
+  },
+  "llvip_p2_s2.npz": {
+    "arm": "llvip_p2",
+    "check_override": {
+      "elementwise_check_failed": [
+        "vfnet_llvip"
+      ],
+      "metric_difference": {
+        "vfnet_llvip": {
+          "AP": 0.007643618620875259,
+          "AP50": -0.0014945384194930966,
+          "AP75": 0.0041217432377465,
+          "APl": 0.007809500730900254,
+          "APm": 0.0717103965281467
+        }
+      },
+      "reason": "the additional runs were cached on the RTX 2080 Ti"
+    },
+    "config": "llvip_p2.py",
+    "detections": 43707,
+    "environment": {
+      "cudnn": 8902,
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "host": "4x RTX 2080 Ti machine",
+      "tf32_cudnn": false,
+      "tf32_matmul": false,
+      "torch": "2.2.1"
+    },
+    "images": 3463,
+    "run": "s2"
+  }
+}

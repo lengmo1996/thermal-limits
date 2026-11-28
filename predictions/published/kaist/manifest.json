@@ -1,0 +1,171 @@
+{
+  "method": "ProbEn thermal-only detector (Chen et al., \"Multimodal Object Detection via Probabilistic Ensembling\", ECCV 2022)",
+  "result_file": {
+    "path": "predictions/published/kaist/ProbEn-thermal_result.txt",
+    "md5": "8e6c3b627b0e026ece54a7cab050c941",
+    "n_detections": 5770,
+    "n_images_with_detections": 1574,
+    "format": "KAIST benchmark txt, one detection per line: image_index,x,y,w,h,score; image_index is 1-based in the order of the 2252 images (image id + 1) of instances_val2017.json (= KAIST test-all-20 order, set06/V000/I00019 ... set11/V001/I01539); boxes in the original 640x512 LWIR pixel frame; 4 decimals for boxes, 8 for scores"
+  },
+  "repo": {
+    "url": "https://github.com/Jamie725/RGBT-detection",
+    "commit": "65494f9a16e18fb5c2688bb48ea0adc63ac6ffb6",
+    "commit_date": "2025-01-31",
+    "local_modifications": "none to tracked source; detectron2 fork (v0.1.1) C++/CUDA ops built in place (build/, detectron2/_C*.so, model_zoo/configs symlink)"
+  },
+  "weights": {
+    "file": "KAIST_thermal_only.pth",
+    "drive_url": "https://drive.google.com/file/d/1hUGuqGOpqSycw2qw6kYnzy_Ti4GdTb5B/view",
+    "drive_folder": "https://drive.google.com/drive/folders/1U1qXYPmts8Xl9xhc1Asb_VpR-_szfNv9 (KAIST/models/KAIST_thermal_only.pth)",
+    "md5": "fb8cfb702c447503e5686135db6026c6",
+    "size_bytes": 165717989,
+    "content": "plain state_dict, 302 tensors, R-50-FPN Faster R-CNN, 1 class, includes GNLL variance head (roi_heads.box_predictor.var_pred); all tensors loaded, none missing/unexpected"
+  },
+  "config_used": {
+    "source": "demo/KAIST/demo_LAMR_KAIST.py with data_gen = thermal_only (the repo KAIST thermal-only test script), reimplemented in our own inference script",
+    "base_config": "configs/COCO-Detection/faster_rcnn_R_50_FPN_3x.yaml (_BASE_ Base-RCNN-FPN.yaml)",
+    "overrides": {
+      "MODEL.ROI_HEADS.NUM_CLASSES": 1,
+      "INPUT.FORMAT": "BGR",
+      "INPUT.NUM_IN_CHANNELS": 3,
+      "MODEL.PIXEL_MEAN": [
+        103.53,
+        116.28,
+        123.675
+      ],
+      "MODEL.PIXEL_STD": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "MODEL.ROI_HEADS.ENABLE_GAUSSIANNLLOSS": true,
+      "MODEL.ROI_BOX_HEAD.OUTPUT_LOGITS": true,
+      "MODEL.ROI_HEADS.SCORE_THRESH_TEST": 0.5
+    }
+  },
+  "inference_settings": {
+    "predictor": "detectron2 DefaultPredictor (fork), batch 1, GPU 0 (RTX 3090, CUDA_DEVICE_ORDER=PCI_BUS_ID)",
+    "input": "cv2.imread of the LWIR frame (3-channel BGR uint8, 640x512), as cv2.imread(path_thermal) in the repo",
+    "test_size": "ResizeShortestEdge MIN_SIZE_TEST=800, MAX_SIZE_TEST=1333 (PIL bilinear) -> 1000x800; boxes returned in the original 640x512 frame",
+    "score_threshold": "scores > 0.5 (repo SCORE_THRESH_TEST = 0.5, used for the repo LAMR evaluation)",
+    "nms": "per-class NMS IoU 0.5 (NMS_THRESH_TEST default)",
+    "max_detections_per_image": 100,
+    "rpn": "PRE_NMS_TOPK_TEST 1000, POST_NMS_TOPK_TEST 1000",
+    "precision": "full FP32: torch.backends.cudnn.allow_tf32 = False and cuda.matmul.allow_tf32 = False (the authors used a GTX 2080, which has no TF32)",
+    "determinism": "a repeated GPU run gave a byte-identical file; CPU FP32 smoke test on 20 images matched GPU FP32 scores to ~1e-6"
+  },
+  "environment": {
+    "python": "3.8.20",
+    "torch": "1.12.0+cu113 (pip)",
+    "torchvision": "0.13.0+cu113",
+    "cudnn": "8.3.2",
+    "nvcc": "11.3.122 (conda nvidia/label/cuda-11.3.1)",
+    "gcc": "9.5.0 conda-forge with sysroot 2.17",
+    "numpy": "1.23.1",
+    "pillow": "9.2.0",
+    "opencv": "4.6.0 (opencv-python-headless)",
+    "fvcore": "0.1.5.post20220512",
+    "iopath": "0.1.10",
+    "note": "probEn.yml pins torch 1.12.0 with cudatoolkit 10.2, which has no sm_86 kernels for the RTX 3090; the same torch/torchvision versions were used with CUDA 11.3 instead. pillow 9.2.0 and numpy 1.23.1 as in probEn.yml (pillow 10 breaks the fork: Image.LINEAR)."
+  },
+  "data": {
+    "gt": "data/kaist_dataset_coco/annotations/instances_val2017.json",
+    "gt_md5": "414654a3419159705ff9f974f567092a",
+    "images": "data/kaist_dataset_coco/val2017",
+    "image_mapping": "file setXX_VYYY_lwir_IZZZZZ.png = KAIST setXX/VYYY/lwir/IZZZZZ.jpg read by the ProbEn loader (test-all-20 list); json image ids 0..2251 are in sorted file-name order = test-all-20 order; result index = id + 1; first 1455 images (set06-08) are day, last 797 (set09-11) night",
+    "lwir_check": "val2017 PNGs are pixel-identical (max abs diff 0) to the LWIR frames decoded from the official KAIST LWIR_VYYY.seq videos for 15 sampled images (frame index = IZZZZZ), and far from the Visible frames (mean abs diff 38-102). The KAIST lwir/*.jpg files are PNG-encoded data with a .jpg extension and also identical to the seq frames, so the repo cv2.imread(lwir/*.jpg) input should equal ours"
+  },
+  "evaluation": {
+    "tool": "projects.tools.tir_diagnostic: TD.kaist_official(TD.load_dets(path, \"kaist\")) (official KAISTEval / MLPD evaluator)",
+    "ours_reasonable": {
+      "reasonable_all": 19.39,
+      "reasonable_day": 25.12,
+      "reasonable_night": 7.76
+    },
+    "paper_reasonable": {
+      "reasonable_all": 18.99,
+      "reasonable_day": 24.59,
+      "reasonable_night": 7.76
+    },
+    "paper_source": "ProbEn ECCV 2022, Table 1 (Thermal: Day 24.59, Night 7.76, All 18.99)",
+    "difference_ours_minus_paper": {
+      "reasonable_all": 0.4,
+      "reasonable_day": 0.53,
+      "reasonable_night": 0.0
+    },
+    "other_official_subsets": {
+      "MR_all": 38.83,
+      "MR_day": 44.42,
+      "MR_night": 26.25,
+      "MR_near": 2.82,
+      "MR_medium": 26.9,
+      "MR_far": 55.8,
+      "MR_occ_none": 34.66,
+      "MR_occ_partial": 41.26,
+      "MR_occ_heavy": 65.79
+    },
+    "reproduces_within_0_3": "night yes (exact); all and day no (+0.40 and +0.53)",
+    "evaluator_validation": {
+      "proben_released_fusion_result": {
+        "file": "KAIST/KAIST_probEn_result.txt from the ProbEn Drive folder (md5 9d64bf907c111581d3f35f6f1b187dde)",
+        "ours": {
+          "n_dets": 14182,
+          "reasonable_all": 5.14,
+          "reasonable_day": 6.04,
+          "reasonable_night": 3.59
+        },
+        "paper": "ProbEn3 w/ GAFF: all 5.14, day 6.04, night 3.59 (Table 1)"
+      },
+      "mlpd": "our MLPD_result.txt scores 7.58 / 7.95 / 6.95, the published MLPD numbers"
+    },
+    "sensitivity_runs": {
+      "repo settings but TF32 on (PyTorch default on Ampere)": {
+        "n_dets": 5770,
+        "reasonable_all": 19.5,
+        "reasonable_day": 25.27,
+        "reasonable_night": 7.76
+      },
+      "FP32, score threshold 0.05 instead of 0.5 (all detections, max 100/img)": {
+        "n_dets": 12631,
+        "reasonable_all": 19.19,
+        "reasonable_day": 25.01,
+        "reasonable_night": 7.57
+      },
+      "TF32 on, score threshold 0.05": {
+        "n_dets": 12621,
+        "reasonable_all": 19.29,
+        "reasonable_day": 25.16,
+        "reasonable_night": 7.57
+      },
+      "pixel mean 135.438 (thermal mean from the paper text) instead of the repo ImageNet mean, TF32 on, >0.5": {
+        "n_dets": 5331,
+        "reasonable_all": 19.62,
+        "reasonable_day": 25.67,
+        "reasonable_night": 8.83
+      },
+      "native 640x512 test size (MIN_SIZE_TEST 512), TF32 on, >0.5": {
+        "n_dets": 4148,
+        "reasonable_all": 22.76,
+        "reasonable_day": 30.15,
+        "reasonable_night": 8.97
+      },
+      "input JPEG round trip q95, FP32, >0.5": {
+        "n_dets": 5802,
+        "reasonable_all": 19.32,
+        "reasonable_day": 25.45,
+        "reasonable_night": 7.59
+      },
+      "BGR->RGB channel flip": "byte-identical output (KAIST LWIR frames have B == R)"
+    }
+  },
+  "caveats": [
+    "Not reproduced within 0.3 on all/day: ours 19.39 / 25.12 / 7.76 vs paper 18.99 / 24.59 / 7.76 (all/day/night). Night matches exactly; the gap is confined to day.",
+    "Ruled out: image mapping and ordering (the same GT, ordering and evaluator reproduce ProbEn's own released fusion file at 5.14 / 6.04 / 3.59 to 0.01, and MLPD's published numbers); coordinate frame (boxes in 640x512, no out-of-frame boxes); annotation version (same improved Liu et al. test annotations as ProbEn's evalKAIST/KAIST_annotation.json, per the fusion-file check); score threshold (repo 0.5 used; 0.05 gives 19.19 / 25.01 / 7.57, still above the paper); input pixels (lossless LWIR frames identical to the KAIST seq videos); pixel mean and test size (the repo values are the only ones that match night 7.76).",
+    "Not ruled out: (a) the released Drive checkpoint may not be the exact file evaluated in the paper. The repo test script loads good_model/KAIST/thermal_only/out_model_thermal_only_gnll_18_99.pth, but the Drive file is renamed KAIST_thermal_only.pth, and the owner wrote in issue #18 (2025-01-31): \"I may forget to change the path, but the models here should be the same as the path.\" (b) Numerical environment: the paper used a GTX 2080 with a 2020-era PyTorch/cuDNN; here PyTorch 1.12/cu113/cuDNN 8.3 on an RTX 3090. TF32 alone moved day by 0.15 and a mild input perturbation (JPEG q95) moved day by 0.33, so day LAMR at the 0.5 threshold is fragile, but neither moved it as far as 24.59.",
+    "Test-set checkpoint selection: yes, in the repo. demo/KAIST/demo_train_KAIST.py evaluates the test-set LAMR (Reasonable all, MLPD evaluator on KAIST_annotation.json) every 100 iterations and saves out_model_<method>_best_gnll.pth whenever test LAMR improves. The repo test script loads out_model_thermal_only_gnll_18_99.pth (named after the test LAMR 18.99 = the paper number), and the fusion checkpoints are named the same way (early_fusion_19_36, middle_fusion_gnll_14_48, rgb_only_best_gnll_18_67). These suffixes equal the paper Table 1 values (RGB 18.67, EarlyFusion 19.36, MidFusion 14.48). We found no KAIST validation split in the paper (experiment pages 8-12 checked). The reported 18.99 is therefore a best-on-test number, optimistically biased.",
+    "The repo evaluates LAMR only on detections with score > 0.5 (SCORE_THRESH_TEST = 0.5), so the FPPI curve is truncated; the result file keeps that threshold (5770 detections). With the threshold at 0.05 our numbers improve by 0.2 (all) / 0.1 (day) / 0.19 (night). That run (12631 detections) is not released.",
+    "The paper text says thermal inputs use the training-set mean 135.438, but the repo thermal-only test config uses the ImageNet BGR mean [103.53, 116.28, 123.675] (135.438 is used only for the T channels of the early/middle fusion models). We followed the repo; 135.438 gives 19.62 / 25.67 / 8.83, which matches the paper worse.",
+    "The released training script (demo_train_KAIST.py) fine-tunes from good_model/KAIST/thermal_only/KAIST_model_thermal_only.pth with backbone and ROI heads frozen and trains on KAIST_train_RGB_annotation.json; the full recipe that produced the checkpoint is not in the repo. We only ran inference.",
+    "Environment differs from probEn.yml in CUDA (11.3 instead of 10.2, which the RTX 3090 needs); torch/torchvision versions are the documented ones (1.12.0 / 0.13.0)."
+  ]
+}

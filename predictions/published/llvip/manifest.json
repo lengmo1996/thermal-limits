@@ -1,0 +1,2227 @@
+{
+ "dataset": "LLVIP official test split (3,463 images, 7,931 person boxes), infrared only",
+ "gt_json": "data/LLVIP_coco/annotations/instances_val2017.json",
+ "images_dir": "data/LLVIP_coco/val2017",
+ "images_verified_infrared": "all 3463 val2017 files are byte-identical (md5) to LLVIP/infrared/test/*.jpg and to none of LLVIP/visible/test/*.jpg; channels are R=G=B",
+ "annotation_version": "PRE-2023 (original 2021) LLVIP labels: all 3463 test images have box sets identical to the 'Annotations (previous version).zip' released by LLVIP (Google Drive 1RZqYKHXUVgSOi_eq15EDjfiR2D-tyFVV); 7931 person boxes. LLVIP published corrected labels on 2023-02-21 (missing pedestrians added, imprecise boxes fixed).",
+ "quick_eval_protocol": "pycocotools COCOeval(iouType='bbox', default params, params.catIds=[0]); caches keep top-100 boxes per image by score",
+ "cache_format": "npz: boxes (N,4) float32 x1y1x2y2 original pixels (not clipped), scores (N) float32, labels (N) int64 all 0, image_ids (N) int64 = GT json image id matched by file name; <=100 per image",
+ "models": [
+  {
+   "status": "OK",
+   "short_name": "llvip_official_yolov5l_ir",
+   "method": "LLVIP official baseline: YOLOv5l trained on LLVIP infrared images",
+   "paper": "Jia et al., LLVIP: A Visible-infrared Paired Dataset for Low-light Vision, ICCV Workshops 2021 (pp. 3496-3504); arXiv:2108.10831",
+   "repo_url": "https://github.com/bupt-ai-cz/LLVIP",
+   "repo_commit": "c1a655cce437ebfd990a97b04fc48fbb99f4c47b",
+   "code_used": "LLVIP/yolov5 (YOLOv5 v6.0-era snapshot vendored in the LLVIP repo, last code commit 5e451d2 2021-10-21; the code the README points to), val.py run unmodified",
+   "weight_file": "yolov5_infrared.pt (inside yolov5_trained_model.rar)",
+   "weight_url": "https://drive.google.com/file/d/1SPbr0PDiItape602-g-bstkX0P7NZo0q/view (Baidu mirror https://pan.baidu.com/s/1q3mGhQzT_D3uiqdfAHVqCA code qepr not used)",
+   "archive": {
+    "file": "yolov5_trained_model.rar",
+    "size_bytes": 173666266,
+    "md5": "9480afe53b5353cd18727ba73d393c0c",
+    "contents": [
+     "readme.txt",
+     "yolov5_infrared.pt",
+     "yolov5_visible.pt (not used)"
+    ]
+   },
+   "weight_size_bytes": 93884963,
+   "weight_md5": "d7e9cef3087e52d21096cfd8d1fa4aa3",
+   "training_split": "LLVIP train split (12,025 IR images); README: 'the testing set of LLVIP is used for the validation of the yolov5 model'",
+   "checkpoint_selected_on_test_set": "test set was the only validation set during training (documented). Whether the released file is best.pt is unclear: README test command uses last.pt; ckpt stores best_fitness=0.72613 while this file's fitness (0.1*mAP50+0.9*mAP50-95) on the current GT is 0.699, suggesting it is not the best-fitness epoch (last.pt).",
+   "train_annotation_version": "pre-2023 labels (model released 2021-11-23, before the 2023-02 label correction) = same version as the GT here",
+   "inference_settings": {
+    "code": "python val.py --data LLVIP_ir_test.yaml --img 1280 --weights yolov5_infrared.pt --save-json --batch-size 4 --device 0",
+    "imgsz": 1280,
+    "letterbox": "rect batches, pad=0.5: 1280x1024 kept at scale 1.0, padded to 1312x1056",
+    "conf": 0.001,
+    "nms_iou": 0.6,
+    "max_det": 300,
+    "multi_label": true,
+    "batch": 4,
+    "torch": "1.10.1+cu113",
+    "boxes": "from val.py --save-json (bbox rounded to 1e-3 px, score to 1e-5), native 1280x1024 pixels"
+   },
+   "precision": "FP32 (val.py CLI default half=False; checkpoint weights are stored FP16 and cast to FP32 by val.py)",
+   "repo_reported": {
+    "AP50": 96.5,
+    "AP75": 76.4,
+    "AP50_95": 67.0,
+    "log_avg_miss_rate": 10.66,
+    "source": "LLVIP README results image (YOLOv5 infrared row), ultralytics-style AP from val.py"
+   },
+   "own_eval_script_on_our_gt": {
+    "script": "LLVIP/yolov5/val.py (ultralytics AP)",
+    "P": 94.7,
+    "R": 93.3,
+    "mAP50": 96.4,
+    "mAP50_95": 67.0
+   },
+   "raw_detections_before_top100": 25071,
+   "max_raw_detections_per_image": 32,
+   "problems": [
+    "1 test image has no detection above conf 0.001",
+    "val.py's own pycocotools step was not used (it looks for annotations/instances_val2017.json under the YAML path); AP above is from its built-in metric"
+   ],
+   "cache_path": "predictions/published/llvip/llvip_official_yolov5l_ir.npz",
+   "num_detections": 25071,
+   "num_images_with_detections": 3462,
+   "max_detections_per_image": 32,
+   "min_score": 0.0010000000474974513,
+   "quick_coco_eval": {
+    "AP": 65.33,
+    "AP50": 95.76,
+    "AP75": 74.25,
+    "AR100": 71.97
+   }
+  },
+  {
+   "status": "OK",
+   "short_name": "hallucidet_fasterrcnn_seed123",
+   "method": "HalluciDet (IR -> pseudo-RGB U-Net/ResNet34 hallucination network + RGB-trained Faster R-CNN R50-FPN), seed 123 checkpoint",
+   "paper": "Medeiros et al., HalluciDet: Hallucinating RGB Modality for Person Detection Through Privileged Information, WACV 2024 (arXiv:2310.04662)",
+   "repo_url": "https://github.com/heitorrapela/HalluciDet",
+   "repo_commit": "0ea9214e525e1120779cb7247414c4c8ddfa72a3",
+   "weight_file": [
+    "checkpoints/llvip/seed123/hallucidet_llvip_seed123.ckpt",
+    "checkpoints/llvip/seed123/fasterrcnn_rgb_llvip_seed123.ckpt"
+   ],
+   "weight_url": "https://huggingface.co/heitorrapela/hallucidet (revision 3b5c1ad3c8818cb6cca9ca07baab2fd18054beb1)",
+   "weight_size_bytes": {
+    "hallucidet_llvip_seed123.ckpt": 459237969,
+    "fasterrcnn_rgb_llvip_seed123.ckpt": 494391309
+   },
+   "weight_md5": {
+    "hallucidet_llvip_seed123.ckpt": "44d81fbe22783381b62eca27d96ab89d",
+    "fasterrcnn_rgb_llvip_seed123.ckpt": "3bb7ac7a5d5f99932cabbfc98db8ffd1"
+   },
+   "checkpoint_load_check": {
+    "model_keys": 573,
+    "ckpt_keys": 573,
+    "missing_in_ckpt": [],
+    "n_missing": 0,
+    "unexpected_in_ckpt": [],
+    "n_unexpected": 0,
+    "n_value_mismatch": 0,
+    "ckpt_epoch": 17,
+    "ckpt_global_step": 20434,
+    "pl_version": "1.5.10"
+   },
+   "training_split": "LLVIP train split; 80% for training, 20% held-out validation (paper Sec. 4; dataloader split seed 123); RGB detector trained on visible, hallucination net trained on IR with RGB detector frozen",
+   "checkpoint_selected_on_test_set": false,
+   "checkpoint_selection_evidence": "ModelCheckpoint(monitor='val_map', save_top_k=1) on the 20% held-out train split; test set used as val only with --ablation-flag (off by default)",
+   "train_annotation_version": "reads LLVIP VOC XML from a local dataset copy; the label version used for training is not documented (HF upload 2024-09)",
+   "inference_settings": {
+    "input": "LLVIP/infrared/test/*.jpg (byte-identical to val2017), PIL convert('L') /255, repeated to 3 channels, U-Net at full 1280x1024",
+    "detector": "torchvision fasterrcnn_resnet50_fpn with the repo's CustomGeneralizedRCNNTransform: fixed 300x300 resize (anisotropic), mean 0 / std 1; boxes mapped back to 1280x1024",
+    "score_thresh": 0.05,
+    "nms_iou": 0.5,
+    "detections_per_img": 100,
+    "note": "repo eval uses torchvision defaults (score 0.05), not 0.001; kept as the repo's evaluation setting",
+    "batch": 1,
+    "torch": "1.11.0+cu113, torchvision 0.12.0, pytorch-lightning 1.5.10, torchmetrics 0.6.0 (README environment)",
+    "code": "our inference script builds the model by executing eval_hallucidet.py's own code up to the Trainer; detections = model.detector(hallucinated_images) in eval mode (standard torchvision inference)"
+   },
+   "precision": "FP32 (--precision default 32)",
+   "repo_reported": {
+    "README_seed123": {
+     "AP50": 90.57
+    },
+    "paper_Table2_FasterRCNN": {
+     "AP50": "90.92 +- 0.20"
+    },
+    "paper_Table1_FasterRCNN": {
+     "AP50": "88.34 +- 1.50"
+    },
+    "source": "README 'HalluciDet on IR AP@50: 90.57'; WACV paper Tables 1-2 (AP@50 only, mean +- std over seeds); torchmetrics MAP"
+   },
+   "own_eval_script_on_our_gt": {
+    "script": "WANDB_MODE=disabled python eval_hallucidet.py --pretrained --modality ir --detector-path ... --hallucidet-path ... --detector fasterrcnn --dataset llvip --epochs 1 --batch 8 --seed 123 (README command; dataset = local LLVIP copy whose XML equals the GT here)",
+    "HalluciDet_on_IR_AP50": 91.64,
+    "RGB_detector_on_IR_AP50": 71.34,
+    "RGB_detector_on_RGB_AP50": 78.77,
+    "images_scored": 3456,
+    "metric": "torchmetrics 0.6.0 MeanAveragePrecision map_50 (pycocotools backend)",
+    "note": "uses the GT-in-proposals eval forward; README reports 90.57 / 69.75 / 76.86 for the same three lines (all three ~1-2 points lower than here, suggesting the authors evaluated on a different label version or setup)"
+   },
+   "repo_eval_forward_variant": {
+    "what": "The repo's test_step computes detections through Detector.calculate_loss -> eval_forward_fasterrcnn -> roi_heads_eval, which calls roi_heads.select_training_samples(proposals, targets): ground-truth boxes are appended to the RPN proposals and proposals are re-sampled (512/img, 25% positives) before box classification/regression. Detections from the repo's eval path therefore depend on the test annotations.",
+    "same_images_all_3463_torchmetrics": {
+     "map": 52.14,
+     "map_50": 91.69,
+     "map_75": 49.34
+    },
+    "standard_inference_all_3463_torchmetrics": {
+     "map": 48.72,
+     "map_50": 90.41,
+     "map_75": 46.39
+    },
+    "use": "diagnostic only; do not score as a detector output"
+   },
+   "raw_detections_before_top100": 19807,
+   "max_raw_detections_per_image": 32,
+   "problems": [
+    "Repo's own evaluation path injects GT boxes into RoI proposals (see repo_eval_forward_variant); the main cache uses standard eval-mode Faster R-CNN inference instead, so it will not reproduce the README number exactly.",
+    "Repo's test DataLoader uses drop_last=True: with the README's --batch 8 only 3456 of 3463 test images are scored by the repo script.",
+    "Detector runs at a fixed 300x300 input (repo setting), which limits localisation accuracy (low AP75).",
+    "4 test images have no detection above score 0.05.",
+    "Environment: README leaves 'rich' unpinned; PL 1.5.10 RichProgressBar crashes with current rich, so rich==12.6.0 (the version in requirements.txt) was installed."
+   ],
+   "cache_path": "predictions/published/llvip/hallucidet_fasterrcnn_seed123.npz",
+   "num_detections": 19807,
+   "num_images_with_detections": 3459,
+   "max_detections_per_image": 32,
+   "min_score": 0.05000334605574608,
+   "quick_coco_eval": {
+    "AP": 48.72,
+    "AP50": 90.41,
+    "AP75": 46.39,
+    "AR100": 56.44
+   }
+  },
+  {
+   "status": "OK (converted from committed result file; no inference run)",
+   "short_name": "pfgf_yoloxl",
+   "method": "PFGF* (Pseudo Visible Feature Fine-Grained Fusion, YOLOX-L CSPDarknet backbone, Pearl-GAN T2V trained on LLVIP); thermal-only at test time",
+   "paper": "Li et al., Pseudo Visible Feature Fine-Grained Fusion for Thermal Object Detection, CVPR 2025, pp. 6710-6719",
+   "repo_url": "https://github.com/liting1018/PFGF",
+   "repo_commit": "df2a3c03cc217204ae26f6d0afb8b0e0a628ec3f",
+   "weight_file": null,
+   "weight_url": "checkpoint only on Baidu (https://pan.baidu.com/s/17ortStRXXm__ypKNx8uJaw, code PFGF); survey reports link dead; not used",
+   "result_file": {
+    "path": "PFGF_Inference/pkl/LLVIP.pkl",
+    "size_bytes": 569506,
+    "md5": "bd6d97ad763d7a97d9d4e706c5b353c3",
+    "format": "mmdet results: list of 3463 x [ndarray(N,5) x1,y1,x2,y2,score] (one class)",
+    "loading": "opened with a restricted unpickler that only allows numpy array reconstruction"
+   },
+   "mapping": {
+    "verdict": "unambiguous",
+    "rule": "LLVIPDataset.load_annotations builds data_infos in the order of data_test/LLVIP/test.txt (md5 80f41197016a7eaf731f24c29819c14a, 3463 unique stems, same set as the GT) and skips images with empty label txt; no label file is empty, so pkl[i] <-> test.txt[i]. The repo's eval_metric.py relies on this order.",
+    "checks": [
+     "pkl length 3463 = test.txt length",
+     "repo eval of the pkl reproduces the paper's PFGF* row exactly",
+     "quick COCO AP50 96.2 with this mapping"
+    ]
+   },
+   "training_split": "LLVIP train split (12,025 images) per paper",
+   "checkpoint_selected_on_test_set": "likely yes: the released configs set data.val = data.test = test.txt with evaluation save_best='auto' (mAP) (FLIR training config in PFGF-full; LLVIP training config not released; LLVIP test config uses the same val=test pattern)",
+   "train_annotation_version": "repo test labels (data_test/LLVIP/val/vallabelrtxt) are identical to the GT here on all 3463 images (pre-2023 version, 7931 boxes)",
+   "inference_settings": {
+    "code": "not re-run (no checkpoint); settings that produced the pkl, per configs: img_scale 640x640 keep-ratio resize + pad to square (114), YOLOX test_cfg score_thr=0.05, class-agnostic NMS IoU 0.65 (from PFGF-full FLIR config)",
+    "observed": "min score 0.0500, max 15 boxes/image, 10,649 boxes total; boxes not clipped (x in [-1.5, 1280.9], y in [-6.0, 1041.1])"
+   },
+   "precision": "unknown (result file only; mmdet default is FP32)",
+   "repo_reported": {
+    "PFGF": {
+     "AP50": 96.6,
+     "AP75": 77.9,
+     "AP": 66.8
+    },
+    "PFGF*": {
+     "AP50": 96.9,
+     "AP75": 78.4,
+     "AP": 67.3
+    },
+    "source": "CVPR 2025 paper Table 2 (LLVIP); PFGF* uses a Pearl-GAN trained on LLVIP"
+   },
+   "own_eval_script_on_our_gt": {
+    "script": "PFGF_Inference/tools/analysis_tools/eval_metric.py configs/yolox_l_tirgraphmamba_1x8_200e_LLVIP_r_test.py ./pkl/LLVIP.pkl --eval mAP (mmdet eval_map, VOC area AP, legacy +1 coordinates), mmcv-full 1.7.2 CPU",
+    "AP50": 96.9,
+    "AP75": 78.4,
+    "mAP": 67.35,
+    "per_iou": {
+     "AP50": 96.9,
+     "AP55": 95.9,
+     "AP60": 94.1,
+     "AP65": 91.1,
+     "AP70": 86.6,
+     "AP75": 78.4,
+     "AP80": 65.5,
+     "AP85": 44.3,
+     "AP90": 19.3,
+     "AP95": 1.5
+    }
+   },
+   "problems": [
+    "Detections are a committed result file, not a run of a released checkpoint; cannot verify they were produced from the IR images (paper says thermal-only test input)",
+    "score threshold 0.05 (not 0.001), max 15 boxes/image, so low-score tail is truncated relative to other caches"
+   ],
+   "cache_path": "predictions/published/llvip/pfgf_yoloxl.npz",
+   "num_detections": 10649,
+   "num_images_with_detections": 3463,
+   "max_detections_per_image": 15,
+   "min_score": 0.05000873655080795,
+   "quick_coco_eval": {
+    "AP": 66.85,
+    "AP50": 96.23,
+    "AP75": 77.82,
+    "AR100": 72.3
+   }
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolo11m infrared-only (LLVIP_IF) COCO-pretrained init",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolo11m-e300-16-pretrained.pt",
+   "weight_url": "https://drive.google.com/file/d/1PEQwwlCh4IGUDFf2qLali-pbcAImziSL/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 97.42,
+    "AP50_95": 68.97,
+    "source": "Table 9 (IR, COCO-pretrained) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)",
+    "equals_checkpoint_saved_best_epoch_val_metrics": true
+   },
+   "status": "OK",
+   "short_name": "yolov11rgbt_if_yolo11m_e300_16_pretrained",
+   "weight_size_bytes": 40519205,
+   "weight_md5": "06a205998e25cd3ec13fb4e20ee7ddd7",
+   "training_split": "LLVIP train (12,025 IR images); fork LLVIP-inf.yaml: train=infrared/train, val=infrared/test",
+   "checkpoint_selected_on_test_set": true,
+   "checkpoint_selection_evidence": "val split during training = LLVIP test set (LLVIP-inf.yaml val: infrared/test). Released file is ultralytics best.pt: its saved train_metrics equal the best-fitness epoch of its own train_results (True); best epoch 46 of 146 logged; best-epoch val mAP50/mAP50-95 0.97416/0.68965 vs last epoch 0.97087/0.67054 (fitness = 0.1*mAP50 + 0.9*mAP50-95).",
+   "checkpoint_train_args": {
+    "model": "ultralytics/cfg/models/11/yolo11m.yaml",
+    "pretrained": "yolo11m.pt",
+    "imgsz": 640,
+    "use_simotm": "RGB",
+    "channels": 3,
+    "epochs": 300,
+    "batch": 16,
+    "data": "ultralytics/cfg/datasets/LLVIP_IF.yaml",
+    "name": "LLVIP_IF-yolo11m-e300-16-pretrained3"
+   },
+   "checkpoint_saved_val_metrics": {
+    "metrics/precision(B)": 0.96153,
+    "metrics/recall(B)": 0.91737,
+    "metrics/mAP50(B)": 0.97416,
+    "metrics/mAP50-95(B)": 0.68965,
+    "val/box_loss": 1.10048,
+    "val/cls_loss": 0.46748,
+    "val/dfl_loss": 1.1334,
+    "fitness": 0.7181
+   },
+   "train_annotation_version": "fork's own LLVIP labels (its shared LLVIP_test.json has 8,302 test boxes vs 7,931 here; box sets differ on 2,462/3,463 images), consistent with the 2023 corrected LLVIP labels",
+   "inference_settings": {
+    "code": "fork's ultralytics 8.3.75 validator via model.val() (what the fork's val.py calls)",
+    "imgsz": 640,
+    "letterbox": "rect=True (YOLO) -> 1280x1024 resized to 640x512, padded to 672x544",
+    "use_simotm": "RGB",
+    "channels": 3,
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "nms_note": "ultralytics NMS, multi_label=True",
+    "batch": 8,
+    "device": "RTX 3090 (GPU 0)",
+    "torch": "2.4.1+cu121",
+    "boxes": "native-space predn captured from DetectionValidator (scale_boxes to 1280x1024), full float precision; top-100/img kept"
+   },
+   "precision": "FP32 (half=False, validator default)",
+   "own_eval_script_on_our_gt": {
+    "script": "model.val() (fork validator, ultralytics AP)",
+    "mAP50": 97.34,
+    "mAP50_95": 69.05,
+    "P": 94.84,
+    "R": 93.08
+   },
+   "raw_detections_before_top100": 21306,
+   "max_raw_detections_per_image": 48,
+   "problems": [
+    "1 test image(s) have no detection above conf 0.001"
+   ],
+   "cache_path": "predictions/published/llvip/yolov11rgbt_if_yolo11m_e300_16_pretrained.npz",
+   "num_detections": 21306,
+   "num_images_with_detections": 3462,
+   "max_detections_per_image": 48,
+   "min_score": 0.0010000088950619102,
+   "quick_coco_eval": {
+    "AP": 66.94,
+    "AP50": 96.62,
+    "AP75": 78.68,
+    "AR100": 73.37
+   }
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolo11n infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolo11n-e300-16-4.pt",
+   "weight_url": "https://drive.google.com/file/d/1xcg8L33eeF5j_tpCbtJOS6MfByKpjnVJ/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 96.19,
+    "AP50_95": 66.31,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)",
+    "equals_checkpoint_saved_best_epoch_val_metrics": true
+   },
+   "status": "OK",
+   "short_name": "yolov11rgbt_if_yolo11n_e300_16_4",
+   "weight_size_bytes": 5495443,
+   "weight_md5": "e14c4294652e7cdce02b4504efa693b3",
+   "training_split": "LLVIP train (12,025 IR images); fork LLVIP-inf.yaml: train=infrared/train, val=infrared/test",
+   "checkpoint_selected_on_test_set": true,
+   "checkpoint_selection_evidence": "val split during training = LLVIP test set (LLVIP-inf.yaml val: infrared/test). Released file is ultralytics best.pt: its saved train_metrics equal the best-fitness epoch of its own train_results (True); best epoch 249 of 300 logged; best-epoch val mAP50/mAP50-95 0.96188/0.66313 vs last epoch 0.96076/0.66002 (fitness = 0.1*mAP50 + 0.9*mAP50-95).",
+   "checkpoint_train_args": {
+    "model": "ultralytics/cfg/models/11/yolo11n.yaml",
+    "pretrained": true,
+    "imgsz": 640,
+    "use_simotm": "RGB",
+    "channels": 3,
+    "epochs": 300,
+    "batch": 16,
+    "data": "ultralytics/cfg/datasets/LLVIP_IF.yaml",
+    "name": "LLVIP-yolo11n-e300-16-4"
+   },
+   "checkpoint_saved_val_metrics": {
+    "metrics/precision(B)": 0.96257,
+    "metrics/recall(B)": 0.90455,
+    "metrics/mAP50(B)": 0.96188,
+    "metrics/mAP50-95(B)": 0.66313,
+    "val/box_loss": 1.21043,
+    "val/cls_loss": 0.54759,
+    "val/dfl_loss": 1.59756,
+    "fitness": 0.69301
+   },
+   "train_annotation_version": "fork's own LLVIP labels (its shared LLVIP_test.json has 8,302 test boxes vs 7,931 here; box sets differ on 2,462/3,463 images), consistent with the 2023 corrected LLVIP labels",
+   "inference_settings": {
+    "code": "fork's ultralytics 8.3.75 validator via model.val() (what the fork's val.py calls)",
+    "imgsz": 640,
+    "letterbox": "rect=True (YOLO) -> 1280x1024 resized to 640x512, padded to 672x544",
+    "use_simotm": "RGB",
+    "channels": 3,
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "nms_note": "ultralytics NMS, multi_label=True",
+    "batch": 8,
+    "device": "RTX 3090 (GPU 0)",
+    "torch": "2.4.1+cu121",
+    "boxes": "native-space predn captured from DetectionValidator (scale_boxes to 1280x1024), full float precision; top-100/img kept"
+   },
+   "precision": "FP32 (half=False, validator default)",
+   "own_eval_script_on_our_gt": {
+    "script": "model.val() (fork validator, ultralytics AP)",
+    "mAP50": 96.0,
+    "mAP50_95": 66.24,
+    "P": 95.02,
+    "R": 91.21
+   },
+   "raw_detections_before_top100": 19349,
+   "max_raw_detections_per_image": 40,
+   "problems": [],
+   "cache_path": "predictions/published/llvip/yolov11rgbt_if_yolo11n_e300_16_4.npz",
+   "num_detections": 19349,
+   "num_images_with_detections": 3463,
+   "max_detections_per_image": 40,
+   "min_score": 0.001000214135274291,
+   "quick_coco_eval": {
+    "AP": 63.71,
+    "AP50": 95.15,
+    "AP75": 72.48,
+    "AR100": 69.67
+   }
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolo11n infrared-only (LLVIP_IF) COCO-pretrained init",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolo11n-e300-16-pretrained-.pt",
+   "weight_url": "https://drive.google.com/file/d/1JOIxPL40mj4ajx8o_tq331RcWXEZ5eR-/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 96.94,
+    "AP50_95": 67.17,
+    "source": "Table 9 (IR, COCO-pretrained) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)",
+    "equals_checkpoint_saved_best_epoch_val_metrics": true
+   },
+   "status": "OK",
+   "short_name": "yolov11rgbt_if_yolo11n_e300_16_pretrained",
+   "weight_size_bytes": 5483923,
+   "weight_md5": "7d6354c2cefa5ac99383cb7212375ca4",
+   "training_split": "LLVIP train (12,025 IR images); fork LLVIP-inf.yaml: train=infrared/train, val=infrared/test",
+   "checkpoint_selected_on_test_set": true,
+   "checkpoint_selection_evidence": "val split during training = LLVIP test set (LLVIP-inf.yaml val: infrared/test). Released file is ultralytics best.pt: its saved train_metrics equal the best-fitness epoch of its own train_results (True); best epoch 110 of 210 logged; best-epoch val mAP50/mAP50-95 0.96935/0.67167 vs last epoch 0.96856/0.6671 (fitness = 0.1*mAP50 + 0.9*mAP50-95).",
+   "checkpoint_train_args": {
+    "model": "ultralytics/cfg/models/11/yolo11n.yaml",
+    "pretrained": "yolo11n.pt",
+    "imgsz": 640,
+    "use_simotm": "RGB",
+    "channels": 3,
+    "epochs": 300,
+    "batch": 16,
+    "data": "ultralytics/cfg/datasets/LLVIP_IF.yaml",
+    "name": "LLVIP_IF-yolo11n-e300-16-pretrained-"
+   },
+   "checkpoint_saved_val_metrics": {
+    "metrics/precision(B)": 0.96494,
+    "metrics/recall(B)": 0.91825,
+    "metrics/mAP50(B)": 0.96935,
+    "metrics/mAP50-95(B)": 0.67167,
+    "val/box_loss": 1.16087,
+    "val/cls_loss": 0.47996,
+    "val/dfl_loss": 1.15397,
+    "fitness": 0.70144
+   },
+   "train_annotation_version": "fork's own LLVIP labels (its shared LLVIP_test.json has 8,302 test boxes vs 7,931 here; box sets differ on 2,462/3,463 images), consistent with the 2023 corrected LLVIP labels",
+   "inference_settings": {
+    "code": "fork's ultralytics 8.3.75 validator via model.val() (what the fork's val.py calls)",
+    "imgsz": 640,
+    "letterbox": "rect=True (YOLO) -> 1280x1024 resized to 640x512, padded to 672x544",
+    "use_simotm": "RGB",
+    "channels": 3,
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "nms_note": "ultralytics NMS, multi_label=True",
+    "batch": 8,
+    "device": "RTX 3090 (GPU 0)",
+    "torch": "2.4.1+cu121",
+    "boxes": "native-space predn captured from DetectionValidator (scale_boxes to 1280x1024), full float precision; top-100/img kept"
+   },
+   "precision": "FP32 (half=False, validator default)",
+   "own_eval_script_on_our_gt": {
+    "script": "model.val() (fork validator, ultralytics AP)",
+    "mAP50": 96.97,
+    "mAP50_95": 67.25,
+    "P": 95.2,
+    "R": 93.0
+   },
+   "raw_detections_before_top100": 23622,
+   "max_raw_detections_per_image": 54,
+   "problems": [],
+   "cache_path": "predictions/published/llvip/yolov11rgbt_if_yolo11n_e300_16_pretrained.npz",
+   "num_detections": 23622,
+   "num_images_with_detections": 3463,
+   "max_detections_per_image": 54,
+   "min_score": 0.0010000074980780482,
+   "quick_coco_eval": {
+    "AP": 65.26,
+    "AP50": 96.34,
+    "AP75": 75.23,
+    "AR100": 71.75
+   }
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolo11s infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolo11s-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/1XT_uhZTlNd6maxLZ13RwVZZWp8iiPEwW/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 96.91,
+    "AP50_95": 66.62,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)",
+    "equals_checkpoint_saved_best_epoch_val_metrics": true
+   },
+   "status": "OK",
+   "short_name": "yolov11rgbt_if_yolo11s_e300_16",
+   "weight_size_bytes": 19198611,
+   "weight_md5": "00d32e3e27eccc664308c8f458e029a6",
+   "training_split": "LLVIP train (12,025 IR images); fork LLVIP-inf.yaml: train=infrared/train, val=infrared/test",
+   "checkpoint_selected_on_test_set": true,
+   "checkpoint_selection_evidence": "val split during training = LLVIP test set (LLVIP-inf.yaml val: infrared/test). Released file is ultralytics best.pt: its saved train_metrics equal the best-fitness epoch of its own train_results (True); best epoch 184 of 284 logged; best-epoch val mAP50/mAP50-95 0.96915/0.66615 vs last epoch 0.96449/0.65838 (fitness = 0.1*mAP50 + 0.9*mAP50-95).",
+   "checkpoint_train_args": {
+    "model": "ultralytics/cfg/models/11/yolo11s.yaml",
+    "pretrained": true,
+    "imgsz": 640,
+    "use_simotm": "RGB",
+    "channels": 3,
+    "epochs": 300,
+    "batch": 16,
+    "data": "ultralytics/cfg/datasets/LLVIP_IF.yaml",
+    "name": "LLVIP_IF-yolo11s-e300-16-"
+   },
+   "checkpoint_saved_val_metrics": {
+    "metrics/precision(B)": 0.96344,
+    "metrics/recall(B)": 0.91726,
+    "metrics/mAP50(B)": 0.96915,
+    "metrics/mAP50-95(B)": 0.66615,
+    "val/box_loss": 1.18081,
+    "val/cls_loss": 0.48518,
+    "val/dfl_loss": 1.58218,
+    "fitness": 0.69645
+   },
+   "train_annotation_version": "fork's own LLVIP labels (its shared LLVIP_test.json has 8,302 test boxes vs 7,931 here; box sets differ on 2,462/3,463 images), consistent with the 2023 corrected LLVIP labels",
+   "inference_settings": {
+    "code": "fork's ultralytics 8.3.75 validator via model.val() (what the fork's val.py calls)",
+    "imgsz": 640,
+    "letterbox": "rect=True (YOLO) -> 1280x1024 resized to 640x512, padded to 672x544",
+    "use_simotm": "RGB",
+    "channels": 3,
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "nms_note": "ultralytics NMS, multi_label=True",
+    "batch": 8,
+    "device": "RTX 3090 (GPU 0)",
+    "torch": "2.4.1+cu121",
+    "boxes": "native-space predn captured from DetectionValidator (scale_boxes to 1280x1024), full float precision; top-100/img kept"
+   },
+   "precision": "FP32 (half=False, validator default)",
+   "own_eval_script_on_our_gt": {
+    "script": "model.val() (fork validator, ultralytics AP)",
+    "mAP50": 96.74,
+    "mAP50_95": 66.57,
+    "P": 94.54,
+    "R": 93.07
+   },
+   "raw_detections_before_top100": 25805,
+   "max_raw_detections_per_image": 59,
+   "problems": [
+    "1 test image(s) have no detection above conf 0.001"
+   ],
+   "cache_path": "predictions/published/llvip/yolov11rgbt_if_yolo11s_e300_16.npz",
+   "num_detections": 25805,
+   "num_images_with_detections": 3462,
+   "max_detections_per_image": 59,
+   "min_score": 0.0010000169277191162,
+   "quick_coco_eval": {
+    "AP": 64.71,
+    "AP50": 96.1,
+    "AP75": 74.26,
+    "AR100": 71.25
+   }
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolo12l infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolo12l-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/1AxITOLQ7cS9qG9k47GN6dDvIHiBmATdG/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 96.99,
+    "AP50_95": 66.99,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)",
+    "equals_checkpoint_saved_best_epoch_val_metrics": true
+   },
+   "status": "OK",
+   "short_name": "yolov11rgbt_if_yolo12l_e300_16",
+   "weight_size_bytes": 53534586,
+   "weight_md5": "08aaad53fcfbb2831f438fe6dbde9db1",
+   "training_split": "LLVIP train (12,025 IR images); fork LLVIP-inf.yaml: train=infrared/train, val=infrared/test",
+   "checkpoint_selected_on_test_set": true,
+   "checkpoint_selection_evidence": "val split during training = LLVIP test set (LLVIP-inf.yaml val: infrared/test). Released file is ultralytics best.pt: its saved train_metrics equal the best-fitness epoch of its own train_results (True); best epoch 52 of 152 logged; best-epoch val mAP50/mAP50-95 0.96986/0.66993 vs last epoch 0.96807/0.65874 (fitness = 0.1*mAP50 + 0.9*mAP50-95).",
+   "checkpoint_train_args": {
+    "model": "ultralytics/cfg/models/12/yolo12l.yaml",
+    "pretrained": true,
+    "imgsz": 640,
+    "use_simotm": "RGB",
+    "channels": 3,
+    "epochs": 300,
+    "batch": 8,
+    "data": "ultralytics/cfg/datasets/LLVIP_IF.yaml",
+    "name": "LLVIP_IF-yolo12l-e300-16-"
+   },
+   "checkpoint_saved_val_metrics": {
+    "metrics/precision(B)": 0.96455,
+    "metrics/recall(B)": 0.91665,
+    "metrics/mAP50(B)": 0.96986,
+    "metrics/mAP50-95(B)": 0.66993,
+    "val/box_loss": 1.15473,
+    "val/cls_loss": 0.47928,
+    "val/dfl_loss": 1.55649,
+    "fitness": 0.69992
+   },
+   "train_annotation_version": "fork's own LLVIP labels (its shared LLVIP_test.json has 8,302 test boxes vs 7,931 here; box sets differ on 2,462/3,463 images), consistent with the 2023 corrected LLVIP labels",
+   "inference_settings": {
+    "code": "fork's ultralytics 8.3.75 validator via model.val() (what the fork's val.py calls)",
+    "imgsz": 640,
+    "letterbox": "rect=True (YOLO) -> 1280x1024 resized to 640x512, padded to 672x544",
+    "use_simotm": "RGB",
+    "channels": 3,
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "nms_note": "ultralytics NMS, multi_label=True",
+    "batch": 8,
+    "device": "RTX 3090 (GPU 0)",
+    "torch": "2.4.1+cu121",
+    "boxes": "native-space predn captured from DetectionValidator (scale_boxes to 1280x1024), full float precision; top-100/img kept"
+   },
+   "precision": "FP32 (half=False, validator default)",
+   "own_eval_script_on_our_gt": {
+    "script": "model.val() (fork validator, ultralytics AP)",
+    "mAP50": 97.03,
+    "mAP50_95": 67.25,
+    "P": 95.11,
+    "R": 92.94
+   },
+   "raw_detections_before_top100": 41133,
+   "max_raw_detections_per_image": 79,
+   "problems": [],
+   "cache_path": "predictions/published/llvip/yolov11rgbt_if_yolo12l_e300_16.npz",
+   "num_detections": 41133,
+   "num_images_with_detections": 3463,
+   "max_detections_per_image": 79,
+   "min_score": 0.0010000193724408746,
+   "quick_coco_eval": {
+    "AP": 66.03,
+    "AP50": 96.39,
+    "AP75": 75.18,
+    "AR100": 72.91
+   }
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolo12m infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolo12m-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/13E7nzvGDlAm1lKdlQAz6ejBoOiSVu5Sa/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 97.21,
+    "AP50_95": 66.49,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)",
+    "equals_checkpoint_saved_best_epoch_val_metrics": true
+   },
+   "status": "OK",
+   "short_name": "yolov11rgbt_if_yolo12m_e300_16",
+   "weight_size_bytes": 40770215,
+   "weight_md5": "c4fc75d0ae0305b1e4d71a47a89a8032",
+   "training_split": "LLVIP train (12,025 IR images); fork LLVIP-inf.yaml: train=infrared/train, val=infrared/test",
+   "checkpoint_selected_on_test_set": true,
+   "checkpoint_selection_evidence": "val split during training = LLVIP test set (LLVIP-inf.yaml val: infrared/test). Released file is ultralytics best.pt: its saved train_metrics equal the best-fitness epoch of its own train_results (True); best epoch 47 of 147 logged; best-epoch val mAP50/mAP50-95 0.97209/0.66487 vs last epoch 0.96773/0.66282 (fitness = 0.1*mAP50 + 0.9*mAP50-95).",
+   "checkpoint_train_args": {
+    "model": "ultralytics/cfg/models/12/yolo12m.yaml",
+    "pretrained": true,
+    "imgsz": 640,
+    "use_simotm": "RGB",
+    "channels": 3,
+    "epochs": 300,
+    "batch": 16,
+    "data": "ultralytics/cfg/datasets/LLVIP_IF.yaml",
+    "name": "LLVIP_IF-yolo12m-e300-16-"
+   },
+   "checkpoint_saved_val_metrics": {
+    "metrics/precision(B)": 0.96643,
+    "metrics/recall(B)": 0.91881,
+    "metrics/mAP50(B)": 0.97209,
+    "metrics/mAP50-95(B)": 0.66487,
+    "val/box_loss": 1.1638,
+    "val/cls_loss": 0.4956,
+    "val/dfl_loss": 1.56058,
+    "fitness": 0.69559
+   },
+   "train_annotation_version": "fork's own LLVIP labels (its shared LLVIP_test.json has 8,302 test boxes vs 7,931 here; box sets differ on 2,462/3,463 images), consistent with the 2023 corrected LLVIP labels",
+   "inference_settings": {
+    "code": "fork's ultralytics 8.3.75 validator via model.val() (what the fork's val.py calls)",
+    "imgsz": 640,
+    "letterbox": "rect=True (YOLO) -> 1280x1024 resized to 640x512, padded to 672x544",
+    "use_simotm": "RGB",
+    "channels": 3,
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "nms_note": "ultralytics NMS, multi_label=True",
+    "batch": 8,
+    "device": "RTX 3090 (GPU 0)",
+    "torch": "2.4.1+cu121",
+    "boxes": "native-space predn captured from DetectionValidator (scale_boxes to 1280x1024), full float precision; top-100/img kept"
+   },
+   "precision": "FP32 (half=False, validator default)",
+   "own_eval_script_on_our_gt": {
+    "script": "model.val() (fork validator, ultralytics AP)",
+    "mAP50": 97.29,
+    "mAP50_95": 66.73,
+    "P": 95.48,
+    "R": 92.85
+   },
+   "raw_detections_before_top100": 34842,
+   "max_raw_detections_per_image": 59,
+   "problems": [],
+   "cache_path": "predictions/published/llvip/yolov11rgbt_if_yolo12m_e300_16.npz",
+   "num_detections": 34842,
+   "num_images_with_detections": 3463,
+   "max_detections_per_image": 59,
+   "min_score": 0.0010000246111303568,
+   "quick_coco_eval": {
+    "AP": 65.3,
+    "AP50": 96.61,
+    "AP75": 74.7,
+    "AR100": 72.21
+   }
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolo12n infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolo12n-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/1XjCQn16iEhUBfHSKst1FOgMhfUMLoU0I/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 95.86,
+    "AP50_95": 63.31,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)",
+    "equals_checkpoint_saved_best_epoch_val_metrics": true
+   },
+   "status": "OK",
+   "short_name": "yolov11rgbt_if_yolo12n_e300_16",
+   "weight_size_bytes": 5523667,
+   "weight_md5": "5efa04585beeb8779b6153a9cb05ee26",
+   "training_split": "LLVIP train (12,025 IR images); fork LLVIP-inf.yaml: train=infrared/train, val=infrared/test",
+   "checkpoint_selected_on_test_set": true,
+   "checkpoint_selection_evidence": "val split during training = LLVIP test set (LLVIP-inf.yaml val: infrared/test). Released file is ultralytics best.pt: its saved train_metrics equal the best-fitness epoch of its own train_results (True); best epoch 48 of 148 logged; best-epoch val mAP50/mAP50-95 0.95864/0.63315 vs last epoch 0.96025/0.62826 (fitness = 0.1*mAP50 + 0.9*mAP50-95).",
+   "checkpoint_train_args": {
+    "model": "ultralytics/cfg/models/12/yolo12n.yaml",
+    "pretrained": true,
+    "imgsz": 640,
+    "use_simotm": "RGB",
+    "channels": 3,
+    "epochs": 300,
+    "batch": 16,
+    "data": "ultralytics/cfg/datasets/LLVIP_IF.yaml",
+    "name": "LLVIP_IF-yolo12n-e300-16-"
+   },
+   "checkpoint_saved_val_metrics": {
+    "metrics/precision(B)": 0.95916,
+    "metrics/recall(B)": 0.89672,
+    "metrics/mAP50(B)": 0.95864,
+    "metrics/mAP50-95(B)": 0.63315,
+    "val/box_loss": 1.23416,
+    "val/cls_loss": 0.57426,
+    "val/dfl_loss": 1.61678,
+    "fitness": 0.6657
+   },
+   "train_annotation_version": "fork's own LLVIP labels (its shared LLVIP_test.json has 8,302 test boxes vs 7,931 here; box sets differ on 2,462/3,463 images), consistent with the 2023 corrected LLVIP labels",
+   "inference_settings": {
+    "code": "fork's ultralytics 8.3.75 validator via model.val() (what the fork's val.py calls)",
+    "imgsz": 640,
+    "letterbox": "rect=True (YOLO) -> 1280x1024 resized to 640x512, padded to 672x544",
+    "use_simotm": "RGB",
+    "channels": 3,
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "nms_note": "ultralytics NMS, multi_label=True",
+    "batch": 8,
+    "device": "RTX 3090 (GPU 0)",
+    "torch": "2.4.1+cu121",
+    "boxes": "native-space predn captured from DetectionValidator (scale_boxes to 1280x1024), full float precision; top-100/img kept"
+   },
+   "precision": "FP32 (half=False, validator default)",
+   "own_eval_script_on_our_gt": {
+    "script": "model.val() (fork validator, ultralytics AP)",
+    "mAP50": 95.87,
+    "mAP50_95": 63.57,
+    "P": 94.98,
+    "R": 90.56
+   },
+   "raw_detections_before_top100": 59181,
+   "max_raw_detections_per_image": 100,
+   "problems": [],
+   "cache_path": "predictions/published/llvip/yolov11rgbt_if_yolo12n_e300_16.npz",
+   "num_detections": 59181,
+   "num_images_with_detections": 3463,
+   "max_detections_per_image": 100,
+   "min_score": 0.0010000107577070594,
+   "quick_coco_eval": {
+    "AP": 62.71,
+    "AP50": 95.33,
+    "AP75": 70.56,
+    "AR100": 70.53
+   }
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolo12s infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolo12s-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/1OduE0ngKOF83FXpq1PLL-iy7RVPcdIeh/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 95.86,
+    "AP50_95": 65.0,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)",
+    "equals_checkpoint_saved_best_epoch_val_metrics": true
+   },
+   "status": "OK",
+   "short_name": "yolov11rgbt_if_yolo12s_e300_16",
+   "weight_size_bytes": 18956755,
+   "weight_md5": "00f8a1e80179a52d769f6871a46c2b35",
+   "training_split": "LLVIP train (12,025 IR images); fork LLVIP-inf.yaml: train=infrared/train, val=infrared/test",
+   "checkpoint_selected_on_test_set": true,
+   "checkpoint_selection_evidence": "val split during training = LLVIP test set (LLVIP-inf.yaml val: infrared/test). Released file is ultralytics best.pt: its saved train_metrics equal the best-fitness epoch of its own train_results (True); best epoch 272 of 300 logged; best-epoch val mAP50/mAP50-95 0.95865/0.65001 vs last epoch 0.95837/0.64666 (fitness = 0.1*mAP50 + 0.9*mAP50-95).",
+   "checkpoint_train_args": {
+    "model": "ultralytics/cfg/models/12/yolo12s.yaml",
+    "pretrained": true,
+    "imgsz": 640,
+    "use_simotm": "RGB",
+    "channels": 3,
+    "epochs": 300,
+    "batch": 16,
+    "data": "ultralytics/cfg/datasets/LLVIP_IF.yaml",
+    "name": "LLVIP_IF-yolo12s-e300-16-"
+   },
+   "checkpoint_saved_val_metrics": {
+    "metrics/precision(B)": 0.96575,
+    "metrics/recall(B)": 0.89545,
+    "metrics/mAP50(B)": 0.95865,
+    "metrics/mAP50-95(B)": 0.65001,
+    "val/box_loss": 1.2529,
+    "val/cls_loss": 0.5356,
+    "val/dfl_loss": 1.67974,
+    "fitness": 0.68087
+   },
+   "train_annotation_version": "fork's own LLVIP labels (its shared LLVIP_test.json has 8,302 test boxes vs 7,931 here; box sets differ on 2,462/3,463 images), consistent with the 2023 corrected LLVIP labels",
+   "inference_settings": {
+    "code": "fork's ultralytics 8.3.75 validator via model.val() (what the fork's val.py calls)",
+    "imgsz": 640,
+    "letterbox": "rect=True (YOLO) -> 1280x1024 resized to 640x512, padded to 672x544",
+    "use_simotm": "RGB",
+    "channels": 3,
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "nms_note": "ultralytics NMS, multi_label=True",
+    "batch": 8,
+    "device": "RTX 3090 (GPU 0)",
+    "torch": "2.4.1+cu121",
+    "boxes": "native-space predn captured from DetectionValidator (scale_boxes to 1280x1024), full float precision; top-100/img kept"
+   },
+   "precision": "FP32 (half=False, validator default)",
+   "own_eval_script_on_our_gt": {
+    "script": "model.val() (fork validator, ultralytics AP)",
+    "mAP50": 95.94,
+    "mAP50_95": 65.13,
+    "P": 95.24,
+    "R": 90.82
+   },
+   "raw_detections_before_top100": 15883,
+   "max_raw_detections_per_image": 31,
+   "problems": [
+    "5 test image(s) have no detection above conf 0.001"
+   ],
+   "cache_path": "predictions/published/llvip/yolov11rgbt_if_yolo12s_e300_16.npz",
+   "num_detections": 15883,
+   "num_images_with_detections": 3458,
+   "max_detections_per_image": 31,
+   "min_score": 0.0010004180949181318,
+   "quick_coco_eval": {
+    "AP": 61.83,
+    "AP50": 94.64,
+    "AP75": 68.27,
+    "AR100": 68.54
+   }
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov10n infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov10n-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/1GYhtmVgHZr5B_1zAHIUNyertHFp5h7lY/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 95.9,
+    "AP50_95": 63.59,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)",
+    "equals_checkpoint_saved_best_epoch_val_metrics": true
+   },
+   "status": "OK",
+   "short_name": "yolov11rgbt_if_yolov10n_e300_16",
+   "weight_size_bytes": 5756851,
+   "weight_md5": "750d92466e3dc0731db0ad6e52bef380",
+   "training_split": "LLVIP train (12,025 IR images); fork LLVIP-inf.yaml: train=infrared/train, val=infrared/test",
+   "checkpoint_selected_on_test_set": true,
+   "checkpoint_selection_evidence": "val split during training = LLVIP test set (LLVIP-inf.yaml val: infrared/test). Released file is ultralytics best.pt: its saved train_metrics equal the best-fitness epoch of its own train_results (True); best epoch 52 of 152 logged; best-epoch val mAP50/mAP50-95 0.95904/0.63586 vs last epoch 0.95858/0.63222 (fitness = 0.1*mAP50 + 0.9*mAP50-95).",
+   "checkpoint_train_args": {
+    "model": "ultralytics/cfg/models/v10/yolov10n.yaml",
+    "pretrained": true,
+    "imgsz": 640,
+    "use_simotm": "RGB",
+    "channels": 3,
+    "epochs": 300,
+    "batch": 16,
+    "data": "ultralytics/cfg/datasets/LLVIP_IF.yaml",
+    "name": "LLVIP_IF-yolov10n-e300-16-"
+   },
+   "checkpoint_saved_val_metrics": {
+    "metrics/precision(B)": 0.96107,
+    "metrics/recall(B)": 0.89795,
+    "metrics/mAP50(B)": 0.95904,
+    "metrics/mAP50-95(B)": 0.63586,
+    "val/box_loss": 2.51154,
+    "val/cls_loss": 1.06663,
+    "val/dfl_loss": 3.24213,
+    "fitness": 0.66818
+   },
+   "train_annotation_version": "fork's own LLVIP labels (its shared LLVIP_test.json has 8,302 test boxes vs 7,931 here; box sets differ on 2,462/3,463 images), consistent with the 2023 corrected LLVIP labels",
+   "inference_settings": {
+    "code": "fork's ultralytics 8.3.75 validator via model.val() (what the fork's val.py calls)",
+    "imgsz": 640,
+    "letterbox": "rect=True (YOLO) -> 1280x1024 resized to 640x512, padded to 672x544",
+    "use_simotm": "RGB",
+    "channels": 3,
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "nms_note": "YOLOv10 is end-to-end (no NMS)",
+    "batch": 8,
+    "device": "RTX 3090 (GPU 0)",
+    "torch": "2.4.1+cu121",
+    "boxes": "native-space predn captured from DetectionValidator (scale_boxes to 1280x1024), full float precision; top-100/img kept"
+   },
+   "precision": "FP32 (half=False, validator default)",
+   "own_eval_script_on_our_gt": {
+    "script": "model.val() (fork validator, ultralytics AP)",
+    "mAP50": 95.97,
+    "mAP50_95": 63.69,
+    "P": 94.33,
+    "R": 90.98
+   },
+   "raw_detections_before_top100": 37283,
+   "max_raw_detections_per_image": 72,
+   "problems": [
+    "1 test image(s) have no detection above conf 0.001"
+   ],
+   "cache_path": "predictions/published/llvip/yolov11rgbt_if_yolov10n_e300_16.npz",
+   "num_detections": 37283,
+   "num_images_with_detections": 3462,
+   "max_detections_per_image": 72,
+   "min_score": 0.0010001275222748518,
+   "quick_coco_eval": {
+    "AP": 62.38,
+    "AP50": 95.42,
+    "AP75": 70.95,
+    "AR100": 70.23
+   }
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov4-tiny infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov4-tiny-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/1cavU6JGVpzP7Kd6xuo_7fTuZ5rhd0BwB/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 95.93,
+    "AP50_95": 63.27,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)",
+    "equals_checkpoint_saved_best_epoch_val_metrics": true
+   },
+   "status": "OK",
+   "short_name": "yolov11rgbt_if_yolov4_tiny_e300_16",
+   "weight_size_bytes": 15623890,
+   "weight_md5": "18d181ea986aeb0a7c65d7ad5a7c0329",
+   "training_split": "LLVIP train (12,025 IR images); fork LLVIP-inf.yaml: train=infrared/train, val=infrared/test",
+   "checkpoint_selected_on_test_set": true,
+   "checkpoint_selection_evidence": "val split during training = LLVIP test set (LLVIP-inf.yaml val: infrared/test). Released file is ultralytics best.pt: its saved train_metrics equal the best-fitness epoch of its own train_results (True); best epoch 59 of 159 logged; best-epoch val mAP50/mAP50-95 0.95932/0.63273 vs last epoch 0.96418/0.63178 (fitness = 0.1*mAP50 + 0.9*mAP50-95).",
+   "checkpoint_train_args": {
+    "model": "ultralytics/cfg/models/v4/yolov4-tiny.yaml",
+    "pretrained": true,
+    "imgsz": 640,
+    "use_simotm": "RGB",
+    "channels": 3,
+    "epochs": 300,
+    "batch": 16,
+    "data": "ultralytics/cfg/datasets/LLVIP_IF.yaml",
+    "name": "LLVIP_IF-yolov4-tiny-e300-16-"
+   },
+   "checkpoint_saved_val_metrics": {
+    "metrics/precision(B)": 0.95066,
+    "metrics/recall(B)": 0.89822,
+    "metrics/mAP50(B)": 0.95932,
+    "metrics/mAP50-95(B)": 0.63273,
+    "val/box_loss": 1.24047,
+    "val/cls_loss": 0.55545,
+    "val/dfl_loss": 1.15816,
+    "fitness": 0.66539
+   },
+   "train_annotation_version": "fork's own LLVIP labels (its shared LLVIP_test.json has 8,302 test boxes vs 7,931 here; box sets differ on 2,462/3,463 images), consistent with the 2023 corrected LLVIP labels",
+   "inference_settings": {
+    "code": "fork's ultralytics 8.3.75 validator via model.val() (what the fork's val.py calls)",
+    "imgsz": 640,
+    "letterbox": "rect=True (YOLO) -> 1280x1024 resized to 640x512, padded to 672x544",
+    "use_simotm": "RGB",
+    "channels": 3,
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "nms_note": "ultralytics NMS, multi_label=True",
+    "batch": 8,
+    "device": "RTX 3090 (GPU 0)",
+    "torch": "2.4.1+cu121",
+    "boxes": "native-space predn captured from DetectionValidator (scale_boxes to 1280x1024), full float precision; top-100/img kept"
+   },
+   "precision": "FP32 (half=False, validator default)",
+   "own_eval_script_on_our_gt": {
+    "script": "model.val() (fork validator, ultralytics AP)",
+    "mAP50": 96.01,
+    "mAP50_95": 63.39,
+    "P": 93.99,
+    "R": 90.86
+   },
+   "raw_detections_before_top100": 39890,
+   "max_raw_detections_per_image": 63,
+   "problems": [],
+   "cache_path": "predictions/published/llvip/yolov11rgbt_if_yolov4_tiny_e300_16.npz",
+   "num_detections": 39890,
+   "num_images_with_detections": 3463,
+   "max_detections_per_image": 63,
+   "min_score": 0.0010000289184972644,
+   "quick_coco_eval": {
+    "AP": 62.14,
+    "AP50": 95.47,
+    "AP75": 69.76,
+    "AR100": 69.35
+   }
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov6n infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov6n-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/1dVC-kZ8y97WQ5tJpEMJwBMyX1Nfym6up/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 96.3,
+    "AP50_95": 65.55,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)",
+    "equals_checkpoint_saved_best_epoch_val_metrics": true
+   },
+   "status": "OK",
+   "short_name": "yolov11rgbt_if_yolov6n_e300_16",
+   "weight_size_bytes": 8712583,
+   "weight_md5": "9547dcd47a721b70f216865d84b03051",
+   "training_split": "LLVIP train (12,025 IR images); fork LLVIP-inf.yaml: train=infrared/train, val=infrared/test",
+   "checkpoint_selected_on_test_set": true,
+   "checkpoint_selection_evidence": "val split during training = LLVIP test set (LLVIP-inf.yaml val: infrared/test). Released file is ultralytics best.pt: its saved train_metrics equal the best-fitness epoch of its own train_results (True); best epoch 281 of 300 logged; best-epoch val mAP50/mAP50-95 0.96305/0.65549 vs last epoch 0.9626/0.65421 (fitness = 0.1*mAP50 + 0.9*mAP50-95).",
+   "checkpoint_train_args": {
+    "model": "ultralytics/cfg/models/v6/yolov6n.yaml",
+    "pretrained": true,
+    "imgsz": 640,
+    "use_simotm": "RGB",
+    "channels": 3,
+    "epochs": 300,
+    "batch": 16,
+    "data": "ultralytics/cfg/datasets/LLVIP_IF.yaml",
+    "name": "LLVIP_IF-yolov6n-e300-16-"
+   },
+   "checkpoint_saved_val_metrics": {
+    "metrics/precision(B)": 0.96236,
+    "metrics/recall(B)": 0.90183,
+    "metrics/mAP50(B)": 0.96305,
+    "metrics/mAP50-95(B)": 0.65549,
+    "val/box_loss": 1.22141,
+    "val/cls_loss": 0.52321,
+    "val/dfl_loss": 1.60468,
+    "fitness": 0.68625
+   },
+   "train_annotation_version": "fork's own LLVIP labels (its shared LLVIP_test.json has 8,302 test boxes vs 7,931 here; box sets differ on 2,462/3,463 images), consistent with the 2023 corrected LLVIP labels",
+   "inference_settings": {
+    "code": "fork's ultralytics 8.3.75 validator via model.val() (what the fork's val.py calls)",
+    "imgsz": 640,
+    "letterbox": "rect=True (YOLO) -> 1280x1024 resized to 640x512, padded to 672x544",
+    "use_simotm": "RGB",
+    "channels": 3,
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "nms_note": "ultralytics NMS, multi_label=True",
+    "batch": 8,
+    "device": "RTX 3090 (GPU 0)",
+    "torch": "2.4.1+cu121",
+    "boxes": "native-space predn captured from DetectionValidator (scale_boxes to 1280x1024), full float precision; top-100/img kept"
+   },
+   "precision": "FP32 (half=False, validator default)",
+   "own_eval_script_on_our_gt": {
+    "script": "model.val() (fork validator, ultralytics AP)",
+    "mAP50": 96.27,
+    "mAP50_95": 65.69,
+    "P": 94.63,
+    "R": 91.2
+   },
+   "raw_detections_before_top100": 20127,
+   "max_raw_detections_per_image": 42,
+   "problems": [
+    "1 test image(s) have no detection above conf 0.001"
+   ],
+   "cache_path": "predictions/published/llvip/yolov11rgbt_if_yolov6n_e300_16.npz",
+   "num_detections": 20127,
+   "num_images_with_detections": 3462,
+   "max_detections_per_image": 42,
+   "min_score": 0.0010000831680372357,
+   "quick_coco_eval": {
+    "AP": 63.2,
+    "AP50": 95.34,
+    "AP75": 71.74,
+    "AR100": 69.65
+   }
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov6s infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov6s-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/159Msj1PErej-pK6d4iMb6NILAg28wbQ-/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 96.38,
+    "AP50_95": 67.35,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)",
+    "equals_checkpoint_saved_best_epoch_val_metrics": true
+   },
+   "status": "OK",
+   "short_name": "yolov11rgbt_if_yolov6s_e300_16",
+   "weight_size_bytes": 32864327,
+   "weight_md5": "2d31c4801bc41bd1289df5adf442f93b",
+   "training_split": "LLVIP train (12,025 IR images); fork LLVIP-inf.yaml: train=infrared/train, val=infrared/test",
+   "checkpoint_selected_on_test_set": true,
+   "checkpoint_selection_evidence": "val split during training = LLVIP test set (LLVIP-inf.yaml val: infrared/test). Released file is ultralytics best.pt: its saved train_metrics equal the best-fitness epoch of its own train_results (True); best epoch 229 of 300 logged; best-epoch val mAP50/mAP50-95 0.96383/0.67353 vs last epoch 0.95841/0.66522 (fitness = 0.1*mAP50 + 0.9*mAP50-95).",
+   "checkpoint_train_args": {
+    "model": "ultralytics/cfg/models/v6/yolov6s.yaml",
+    "pretrained": true,
+    "imgsz": 640,
+    "use_simotm": "RGB",
+    "channels": 3,
+    "epochs": 300,
+    "batch": 16,
+    "data": "ultralytics/cfg/datasets/LLVIP_IF.yaml",
+    "name": "LLVIP_IF-yolov6s-e300-16-"
+   },
+   "checkpoint_saved_val_metrics": {
+    "metrics/precision(B)": 0.95218,
+    "metrics/recall(B)": 0.91147,
+    "metrics/mAP50(B)": 0.96383,
+    "metrics/mAP50-95(B)": 0.67353,
+    "val/box_loss": 1.2021,
+    "val/cls_loss": 0.51025,
+    "val/dfl_loss": 1.59755,
+    "fitness": 0.70256
+   },
+   "train_annotation_version": "fork's own LLVIP labels (its shared LLVIP_test.json has 8,302 test boxes vs 7,931 here; box sets differ on 2,462/3,463 images), consistent with the 2023 corrected LLVIP labels",
+   "inference_settings": {
+    "code": "fork's ultralytics 8.3.75 validator via model.val() (what the fork's val.py calls)",
+    "imgsz": 640,
+    "letterbox": "rect=True (YOLO) -> 1280x1024 resized to 640x512, padded to 672x544",
+    "use_simotm": "RGB",
+    "channels": 3,
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "nms_note": "ultralytics NMS, multi_label=True",
+    "batch": 8,
+    "device": "RTX 3090 (GPU 0)",
+    "torch": "2.4.1+cu121",
+    "boxes": "native-space predn captured from DetectionValidator (scale_boxes to 1280x1024), full float precision; top-100/img kept"
+   },
+   "precision": "FP32 (half=False, validator default)",
+   "own_eval_script_on_our_gt": {
+    "script": "model.val() (fork validator, ultralytics AP)",
+    "mAP50": 96.38,
+    "mAP50_95": 67.57,
+    "P": 94.63,
+    "R": 91.04
+   },
+   "raw_detections_before_top100": 16405,
+   "max_raw_detections_per_image": 34,
+   "problems": [
+    "1 test image(s) have no detection above conf 0.001"
+   ],
+   "cache_path": "predictions/published/llvip/yolov11rgbt_if_yolov6s_e300_16.npz",
+   "num_detections": 16405,
+   "num_images_with_detections": 3462,
+   "max_detections_per_image": 34,
+   "min_score": 0.001000113203190267,
+   "quick_coco_eval": {
+    "AP": 64.52,
+    "AP50": 95.43,
+    "AP75": 73.32,
+    "AR100": 70.25
+   }
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov7-tiny infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov7-tiny-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/17NgNVqWzEtFO5gJi75Jnvsjydz7Lkuxu/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 96.84,
+    "AP50_95": 66.03,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)",
+    "equals_checkpoint_saved_best_epoch_val_metrics": true
+   },
+   "status": "OK",
+   "short_name": "yolov11rgbt_if_yolov7_tiny_e300_16",
+   "weight_size_bytes": 17090729,
+   "weight_md5": "be01e1aefa501cd87d0763eebd1db3a2",
+   "training_split": "LLVIP train (12,025 IR images); fork LLVIP-inf.yaml: train=infrared/train, val=infrared/test",
+   "checkpoint_selected_on_test_set": true,
+   "checkpoint_selection_evidence": "val split during training = LLVIP test set (LLVIP-inf.yaml val: infrared/test). Released file is ultralytics best.pt: its saved train_metrics equal the best-fitness epoch of its own train_results (True); best epoch 167 of 267 logged; best-epoch val mAP50/mAP50-95 0.9684/0.66034 vs last epoch 0.96262/0.64853 (fitness = 0.1*mAP50 + 0.9*mAP50-95).",
+   "checkpoint_train_args": {
+    "model": "ultralytics/cfg/models/v7/yolov7-tiny.yaml",
+    "pretrained": true,
+    "imgsz": 640,
+    "use_simotm": "RGB",
+    "channels": 3,
+    "epochs": 300,
+    "batch": 16,
+    "data": "ultralytics/cfg/datasets/LLVIP_IF.yaml",
+    "name": "LLVIP_IF-yolov7-tiny-e300-16-"
+   },
+   "checkpoint_saved_val_metrics": {
+    "metrics/precision(B)": 0.96345,
+    "metrics/recall(B)": 0.91753,
+    "metrics/mAP50(B)": 0.9684,
+    "metrics/mAP50-95(B)": 0.66034,
+    "val/box_loss": 1.22237,
+    "val/cls_loss": 0.49116,
+    "val/dfl_loss": 1.61458,
+    "fitness": 0.69115
+   },
+   "train_annotation_version": "fork's own LLVIP labels (its shared LLVIP_test.json has 8,302 test boxes vs 7,931 here; box sets differ on 2,462/3,463 images), consistent with the 2023 corrected LLVIP labels",
+   "inference_settings": {
+    "code": "fork's ultralytics 8.3.75 validator via model.val() (what the fork's val.py calls)",
+    "imgsz": 640,
+    "letterbox": "rect=True (YOLO) -> 1280x1024 resized to 640x512, padded to 672x544",
+    "use_simotm": "RGB",
+    "channels": 3,
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "nms_note": "ultralytics NMS, multi_label=True",
+    "batch": 8,
+    "device": "RTX 3090 (GPU 0)",
+    "torch": "2.4.1+cu121",
+    "boxes": "native-space predn captured from DetectionValidator (scale_boxes to 1280x1024), full float precision; top-100/img kept"
+   },
+   "precision": "FP32 (half=False, validator default)",
+   "own_eval_script_on_our_gt": {
+    "script": "model.val() (fork validator, ultralytics AP)",
+    "mAP50": 96.69,
+    "mAP50_95": 66.12,
+    "P": 94.15,
+    "R": 92.92
+   },
+   "raw_detections_before_top100": 20426,
+   "max_raw_detections_per_image": 46,
+   "problems": [
+    "2 test image(s) have no detection above conf 0.001"
+   ],
+   "cache_path": "predictions/published/llvip/yolov11rgbt_if_yolov7_tiny_e300_16.npz",
+   "num_detections": 20426,
+   "num_images_with_detections": 3461,
+   "max_detections_per_image": 46,
+   "min_score": 0.0010000464972108603,
+   "quick_coco_eval": {
+    "AP": 63.73,
+    "AP50": 95.68,
+    "AP75": 71.92,
+    "AR100": 69.89
+   }
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov8n infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov8n-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/1fxoJyrAKdb3thGGwsxgtBlTl3CX29u-L/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 96.18,
+    "AP50_95": 65.43,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)",
+    "equals_checkpoint_saved_best_epoch_val_metrics": true
+   },
+   "status": "OK",
+   "short_name": "yolov11rgbt_if_yolov8n_e300_16",
+   "weight_size_bytes": 6272291,
+   "weight_md5": "2a7896ac99a783540212c76cfebb114b",
+   "training_split": "LLVIP train (12,025 IR images); fork LLVIP-inf.yaml: train=infrared/train, val=infrared/test",
+   "checkpoint_selected_on_test_set": true,
+   "checkpoint_selection_evidence": "val split during training = LLVIP test set (LLVIP-inf.yaml val: infrared/test). Released file is ultralytics best.pt: its saved train_metrics equal the best-fitness epoch of its own train_results (True); best epoch 215 of 300 logged; best-epoch val mAP50/mAP50-95 0.96176/0.65433 vs last epoch 0.95608/0.64112 (fitness = 0.1*mAP50 + 0.9*mAP50-95).",
+   "checkpoint_train_args": {
+    "model": "ultralytics/cfg/models/v8/yolov8n.yaml",
+    "pretrained": true,
+    "imgsz": 640,
+    "use_simotm": "RGB",
+    "channels": 3,
+    "epochs": 300,
+    "batch": 16,
+    "data": "ultralytics/cfg/datasets/LLVIP_IF.yaml",
+    "name": "LLVIP_IF-yolov8n-e300-16-"
+   },
+   "checkpoint_saved_val_metrics": {
+    "metrics/precision(B)": 0.96108,
+    "metrics/recall(B)": 0.90231,
+    "metrics/mAP50(B)": 0.96176,
+    "metrics/mAP50-95(B)": 0.65433,
+    "val/box_loss": 1.20709,
+    "val/cls_loss": 0.52051,
+    "val/dfl_loss": 1.5903,
+    "fitness": 0.68507
+   },
+   "train_annotation_version": "fork's own LLVIP labels (its shared LLVIP_test.json has 8,302 test boxes vs 7,931 here; box sets differ on 2,462/3,463 images), consistent with the 2023 corrected LLVIP labels",
+   "inference_settings": {
+    "code": "fork's ultralytics 8.3.75 validator via model.val() (what the fork's val.py calls)",
+    "imgsz": 640,
+    "letterbox": "rect=True (YOLO) -> 1280x1024 resized to 640x512, padded to 672x544",
+    "use_simotm": "RGB",
+    "channels": 3,
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "nms_note": "ultralytics NMS, multi_label=True",
+    "batch": 8,
+    "device": "RTX 3090 (GPU 0)",
+    "torch": "2.4.1+cu121",
+    "boxes": "native-space predn captured from DetectionValidator (scale_boxes to 1280x1024), full float precision; top-100/img kept"
+   },
+   "precision": "FP32 (half=False, validator default)",
+   "own_eval_script_on_our_gt": {
+    "script": "model.val() (fork validator, ultralytics AP)",
+    "mAP50": 96.05,
+    "mAP50_95": 65.55,
+    "P": 94.76,
+    "R": 91.25
+   },
+   "raw_detections_before_top100": 29397,
+   "max_raw_detections_per_image": 54,
+   "problems": [],
+   "cache_path": "predictions/published/llvip/yolov11rgbt_if_yolov8n_e300_16.npz",
+   "num_detections": 29397,
+   "num_images_with_detections": 3463,
+   "max_detections_per_image": 54,
+   "min_score": 0.0010000589536502957,
+   "quick_coco_eval": {
+    "AP": 63.84,
+    "AP50": 95.49,
+    "AP75": 73.14,
+    "AR100": 70.42
+   }
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov8s infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov8s-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/10kVzZGpFb6PI05nusuZz9f5v9zfK_pCx/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 96.74,
+    "AP50_95": 66.57,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)",
+    "equals_checkpoint_saved_best_epoch_val_metrics": true
+   },
+   "status": "OK",
+   "short_name": "yolov11rgbt_if_yolov8s_e300_16",
+   "weight_size_bytes": 22539043,
+   "weight_md5": "34a08dfa62844c16305f232c7782e6a7",
+   "training_split": "LLVIP train (12,025 IR images); fork LLVIP-inf.yaml: train=infrared/train, val=infrared/test",
+   "checkpoint_selected_on_test_set": true,
+   "checkpoint_selection_evidence": "val split during training = LLVIP test set (LLVIP-inf.yaml val: infrared/test). Released file is ultralytics best.pt: its saved train_metrics equal the best-fitness epoch of its own train_results (True); best epoch 183 of 283 logged; best-epoch val mAP50/mAP50-95 0.96739/0.66575 vs last epoch 0.96204/0.65754 (fitness = 0.1*mAP50 + 0.9*mAP50-95).",
+   "checkpoint_train_args": {
+    "model": "ultralytics/cfg/models/v8/yolov8s.yaml",
+    "pretrained": true,
+    "imgsz": 640,
+    "use_simotm": "RGB",
+    "channels": 3,
+    "epochs": 300,
+    "batch": 16,
+    "data": "ultralytics/cfg/datasets/LLVIP_IF.yaml",
+    "name": "LLVIP_IF-yolov8s-e300-16-"
+   },
+   "checkpoint_saved_val_metrics": {
+    "metrics/precision(B)": 0.96536,
+    "metrics/recall(B)": 0.90972,
+    "metrics/mAP50(B)": 0.96739,
+    "metrics/mAP50-95(B)": 0.66575,
+    "val/box_loss": 1.18724,
+    "val/cls_loss": 0.48355,
+    "val/dfl_loss": 1.59886,
+    "fitness": 0.69592
+   },
+   "train_annotation_version": "fork's own LLVIP labels (its shared LLVIP_test.json has 8,302 test boxes vs 7,931 here; box sets differ on 2,462/3,463 images), consistent with the 2023 corrected LLVIP labels",
+   "inference_settings": {
+    "code": "fork's ultralytics 8.3.75 validator via model.val() (what the fork's val.py calls)",
+    "imgsz": 640,
+    "letterbox": "rect=True (YOLO) -> 1280x1024 resized to 640x512, padded to 672x544",
+    "use_simotm": "RGB",
+    "channels": 3,
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "nms_note": "ultralytics NMS, multi_label=True",
+    "batch": 8,
+    "device": "RTX 3090 (GPU 0)",
+    "torch": "2.4.1+cu121",
+    "boxes": "native-space predn captured from DetectionValidator (scale_boxes to 1280x1024), full float precision; top-100/img kept"
+   },
+   "precision": "FP32 (half=False, validator default)",
+   "own_eval_script_on_our_gt": {
+    "script": "model.val() (fork validator, ultralytics AP)",
+    "mAP50": 96.65,
+    "mAP50_95": 66.61,
+    "P": 94.98,
+    "R": 92.12
+   },
+   "raw_detections_before_top100": 21887,
+   "max_raw_detections_per_image": 43,
+   "problems": [],
+   "cache_path": "predictions/published/llvip/yolov11rgbt_if_yolov8s_e300_16.npz",
+   "num_detections": 21887,
+   "num_images_with_detections": 3463,
+   "max_detections_per_image": 43,
+   "min_score": 0.0010000064503401518,
+   "quick_coco_eval": {
+    "AP": 64.34,
+    "AP50": 95.69,
+    "AP75": 73.78,
+    "AR100": 70.85
+   }
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov9c infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov9c-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/1y6iBd3rKAV8-c14YdmTflyOneKMA0eLG/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": null,
+   "status": "OK",
+   "short_name": "yolov11rgbt_if_yolov9c_e300_16",
+   "weight_size_bytes": 51617029,
+   "weight_md5": "7d4a8b657fc58874e88d712edda4f167",
+   "training_split": "LLVIP train (12,025 IR images); fork LLVIP-inf.yaml: train=infrared/train, val=infrared/test",
+   "checkpoint_selected_on_test_set": true,
+   "checkpoint_selection_evidence": "val split during training = LLVIP test set (LLVIP-inf.yaml val: infrared/test). Released file is ultralytics best.pt: its saved train_metrics equal the best-fitness epoch of its own train_results (True); best epoch 216 of 300 logged; best-epoch val mAP50/mAP50-95 0.96848/0.67677 vs last epoch 0.95797/0.66543 (fitness = 0.1*mAP50 + 0.9*mAP50-95).",
+   "checkpoint_train_args": {
+    "model": "ultralytics/cfg/models/v9/yolov9c.yaml",
+    "pretrained": true,
+    "imgsz": 640,
+    "use_simotm": "RGB",
+    "channels": 3,
+    "epochs": 300,
+    "batch": 16,
+    "data": "ultralytics/cfg/datasets/LLVIP_IF.yaml",
+    "name": "LLVIP_IF-yolov9c-e300-16-"
+   },
+   "checkpoint_saved_val_metrics": {
+    "metrics/precision(B)": 0.96213,
+    "metrics/recall(B)": 0.91184,
+    "metrics/mAP50(B)": 0.96848,
+    "metrics/mAP50-95(B)": 0.67677,
+    "val/box_loss": 1.20786,
+    "val/cls_loss": 0.49047,
+    "val/dfl_loss": 1.64751,
+    "fitness": 0.70594
+   },
+   "train_annotation_version": "fork's own LLVIP labels (its shared LLVIP_test.json has 8,302 test boxes vs 7,931 here; box sets differ on 2,462/3,463 images), consistent with the 2023 corrected LLVIP labels",
+   "inference_settings": {
+    "code": "fork's ultralytics 8.3.75 validator via model.val() (what the fork's val.py calls)",
+    "imgsz": 640,
+    "letterbox": "rect=True (YOLO) -> 1280x1024 resized to 640x512, padded to 672x544",
+    "use_simotm": "RGB",
+    "channels": 3,
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "nms_note": "ultralytics NMS, multi_label=True",
+    "batch": 8,
+    "device": "RTX 3090 (GPU 0)",
+    "torch": "2.4.1+cu121",
+    "boxes": "native-space predn captured from DetectionValidator (scale_boxes to 1280x1024), full float precision; top-100/img kept"
+   },
+   "precision": "FP32 (half=False, validator default)",
+   "own_eval_script_on_our_gt": {
+    "script": "model.val() (fork validator, ultralytics AP)",
+    "mAP50": 96.72,
+    "mAP50_95": 67.71,
+    "P": 94.75,
+    "R": 91.91
+   },
+   "raw_detections_before_top100": 13470,
+   "max_raw_detections_per_image": 28,
+   "problems": [
+    "architecture not listed in the paper's LLVIP tables (no reported number)",
+    "2 test image(s) have no detection above conf 0.001"
+   ],
+   "cache_path": "predictions/published/llvip/yolov11rgbt_if_yolov9c_e300_16.npz",
+   "num_detections": 13470,
+   "num_images_with_detections": 3461,
+   "max_detections_per_image": 28,
+   "min_score": 0.0010002742055803537,
+   "quick_coco_eval": {
+    "AP": 63.98,
+    "AP50": 95.63,
+    "AP75": 72.26,
+    "AR100": 69.8
+   }
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov9s infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov9s-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/19LxIpUCoPixIJ1KtJz4m0rV37W52sbG0/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 96.61,
+    "AP50_95": 65.05,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)",
+    "equals_checkpoint_saved_best_epoch_val_metrics": true
+   },
+   "status": "OK",
+   "short_name": "yolov11rgbt_if_yolov9s_e300_16",
+   "weight_size_bytes": 15241026,
+   "weight_md5": "fb7910b6c053e8d4f80fbc6f55cb713e",
+   "training_split": "LLVIP train (12,025 IR images); fork LLVIP-inf.yaml: train=infrared/train, val=infrared/test",
+   "checkpoint_selected_on_test_set": true,
+   "checkpoint_selection_evidence": "val split during training = LLVIP test set (LLVIP-inf.yaml val: infrared/test). Released file is ultralytics best.pt: its saved train_metrics equal the best-fitness epoch of its own train_results (True); best epoch 68 of 168 logged; best-epoch val mAP50/mAP50-95 0.96609/0.65053 vs last epoch 0.9645/0.64088 (fitness = 0.1*mAP50 + 0.9*mAP50-95).",
+   "checkpoint_train_args": {
+    "model": "ultralytics/cfg/models/v9/yolov9s.yaml",
+    "pretrained": true,
+    "imgsz": 640,
+    "use_simotm": "RGB",
+    "channels": 3,
+    "epochs": 300,
+    "batch": 16,
+    "data": "ultralytics/cfg/datasets/LLVIP_IF.yaml",
+    "name": "LLVIP_IF-yolov9s-e300-16-"
+   },
+   "checkpoint_saved_val_metrics": {
+    "metrics/precision(B)": 0.96029,
+    "metrics/recall(B)": 0.91243,
+    "metrics/mAP50(B)": 0.96609,
+    "metrics/mAP50-95(B)": 0.65053,
+    "val/box_loss": 1.19163,
+    "val/cls_loss": 0.49126,
+    "val/dfl_loss": 1.58473,
+    "fitness": 0.68209
+   },
+   "train_annotation_version": "fork's own LLVIP labels (its shared LLVIP_test.json has 8,302 test boxes vs 7,931 here; box sets differ on 2,462/3,463 images), consistent with the 2023 corrected LLVIP labels",
+   "inference_settings": {
+    "code": "fork's ultralytics 8.3.75 validator via model.val() (what the fork's val.py calls)",
+    "imgsz": 640,
+    "letterbox": "rect=True (YOLO) -> 1280x1024 resized to 640x512, padded to 672x544",
+    "use_simotm": "RGB",
+    "channels": 3,
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "nms_note": "ultralytics NMS, multi_label=True",
+    "batch": 8,
+    "device": "RTX 3090 (GPU 0)",
+    "torch": "2.4.1+cu121",
+    "boxes": "native-space predn captured from DetectionValidator (scale_boxes to 1280x1024), full float precision; top-100/img kept"
+   },
+   "precision": "FP32 (half=False, validator default)",
+   "own_eval_script_on_our_gt": {
+    "script": "model.val() (fork validator, ultralytics AP)",
+    "mAP50": 96.84,
+    "mAP50_95": 65.27,
+    "P": 94.64,
+    "R": 92.62
+   },
+   "raw_detections_before_top100": 35387,
+   "max_raw_detections_per_image": 81,
+   "problems": [
+    "1 test image(s) have no detection above conf 0.001"
+   ],
+   "cache_path": "predictions/published/llvip/yolov11rgbt_if_yolov9s_e300_16.npz",
+   "num_detections": 35387,
+   "num_images_with_detections": 3462,
+   "max_detections_per_image": 81,
+   "min_score": 0.001000006916001439,
+   "quick_coco_eval": {
+    "AP": 63.82,
+    "AP50": 96.22,
+    "AP75": 72.6,
+    "AR100": 71.12
+   }
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov9t infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov9t-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/1EdM9kQd3X0RLpDfXa80pzMJ4Cxe_fo9d/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 96.08,
+    "AP50_95": 65.76,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)",
+    "equals_checkpoint_saved_best_epoch_val_metrics": true
+   },
+   "status": "OK",
+   "short_name": "yolov11rgbt_if_yolov9t_e300_16",
+   "weight_size_bytes": 4666818,
+   "weight_md5": "7d939a43cd24d7188ad744bee9400202",
+   "training_split": "LLVIP train (12,025 IR images); fork LLVIP-inf.yaml: train=infrared/train, val=infrared/test",
+   "checkpoint_selected_on_test_set": true,
+   "checkpoint_selection_evidence": "val split during training = LLVIP test set (LLVIP-inf.yaml val: infrared/test). Released file is ultralytics best.pt: its saved train_metrics equal the best-fitness epoch of its own train_results (True); best epoch 233 of 300 logged; best-epoch val mAP50/mAP50-95 0.96084/0.65763 vs last epoch 0.9583/0.65354 (fitness = 0.1*mAP50 + 0.9*mAP50-95).",
+   "checkpoint_train_args": {
+    "model": "ultralytics/cfg/models/v9/yolov9t.yaml",
+    "pretrained": true,
+    "imgsz": 640,
+    "use_simotm": "RGB",
+    "channels": 3,
+    "epochs": 300,
+    "batch": 16,
+    "data": "ultralytics/cfg/datasets/LLVIP_IF.yaml",
+    "name": "LLVIP_IF-yolov9t-e300-16-"
+   },
+   "checkpoint_saved_val_metrics": {
+    "metrics/precision(B)": 0.95643,
+    "metrics/recall(B)": 0.89834,
+    "metrics/mAP50(B)": 0.96084,
+    "metrics/mAP50-95(B)": 0.65763,
+    "val/box_loss": 1.20669,
+    "val/cls_loss": 0.51742,
+    "val/dfl_loss": 1.58778,
+    "fitness": 0.68795
+   },
+   "train_annotation_version": "fork's own LLVIP labels (its shared LLVIP_test.json has 8,302 test boxes vs 7,931 here; box sets differ on 2,462/3,463 images), consistent with the 2023 corrected LLVIP labels",
+   "inference_settings": {
+    "code": "fork's ultralytics 8.3.75 validator via model.val() (what the fork's val.py calls)",
+    "imgsz": 640,
+    "letterbox": "rect=True (YOLO) -> 1280x1024 resized to 640x512, padded to 672x544",
+    "use_simotm": "RGB",
+    "channels": 3,
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "nms_note": "ultralytics NMS, multi_label=True",
+    "batch": 8,
+    "device": "RTX 3090 (GPU 0)",
+    "torch": "2.4.1+cu121",
+    "boxes": "native-space predn captured from DetectionValidator (scale_boxes to 1280x1024), full float precision; top-100/img kept"
+   },
+   "precision": "FP32 (half=False, validator default)",
+   "own_eval_script_on_our_gt": {
+    "script": "model.val() (fork validator, ultralytics AP)",
+    "mAP50": 96.05,
+    "mAP50_95": 65.85,
+    "P": 94.86,
+    "R": 90.73
+   },
+   "raw_detections_before_top100": 24452,
+   "max_raw_detections_per_image": 56,
+   "problems": [
+    "1 test image(s) have no detection above conf 0.001"
+   ],
+   "cache_path": "predictions/published/llvip/yolov11rgbt_if_yolov9t_e300_16.npz",
+   "num_detections": 24452,
+   "num_images_with_detections": 3462,
+   "max_detections_per_image": 56,
+   "min_score": 0.0010000169277191162,
+   "quick_coco_eval": {
+    "AP": 63.81,
+    "AP50": 95.17,
+    "AP75": 73.24,
+    "AR100": 70.4
+   }
+  }
+ ],
+ "skipped": [
+  {
+   "method": "YOLOv11-RGBT fork, rtdetr-resnet50 infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-rtdetr-resnet50-.pt",
+   "weight_url": "https://drive.google.com/file/d/13fWDuzMK_tIJOeXwy8zes0cbebADAXJ9/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 97.58,
+    "AP50_95": 66.55,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)"
+   },
+   "status": "SKIPPED",
+   "problems": [
+    "The Google Drive file is empty (0 bytes); 27 of the 45 LLVIP_IF files in the Drive folder are empty. The OneDrive and Baidu mirrors require sign-in, so the checkpoint was not obtained."
+   ]
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolo11l infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolo11l-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/1Er82H37uYPw-UafjWDDp1wRv79MHiwtT/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 97.06,
+    "AP50_95": 66.88,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)"
+   },
+   "status": "SKIPPED",
+   "problems": [
+    "The Google Drive file is empty (0 bytes); 27 of the 45 LLVIP_IF files in the Drive folder are empty. The OneDrive and Baidu mirrors require sign-in, so the checkpoint was not obtained."
+   ]
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolo11l infrared-only (LLVIP_IF) COCO-pretrained init",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolo11l-e300-16-pretrained4.pt",
+   "weight_url": "https://drive.google.com/file/d/1oI_Cq-VvR_S_K-sx2EbJJJnSMISA6Mzs/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 97.4,
+    "AP50_95": 69.29,
+    "source": "Table 9 (IR, COCO-pretrained) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)"
+   },
+   "status": "SKIPPED",
+   "problems": [
+    "The Google Drive file is empty (0 bytes); 27 of the 45 LLVIP_IF files in the Drive folder are empty. The OneDrive and Baidu mirrors require sign-in, so the checkpoint was not obtained."
+   ]
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolo11m infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolo11m-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/1tCJnC-3-iRuF5p4vCXhhaM1yE5CTpHxS/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 97.2,
+    "AP50_95": 66.52,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)"
+   },
+   "status": "SKIPPED",
+   "problems": [
+    "The Google Drive file is empty (0 bytes); 27 of the 45 LLVIP_IF files in the Drive folder are empty. The OneDrive and Baidu mirrors require sign-in, so the checkpoint was not obtained."
+   ]
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolo11s infrared-only (LLVIP_IF) COCO-pretrained init",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolo11s-e300-16-pretrained.pt",
+   "weight_url": "https://drive.google.com/file/d/1x-p6E4zt_O50BGSE2hSZ6TPwBAQQ3djk/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 97.55,
+    "AP50_95": 67.58,
+    "source": "Table 9 (IR, COCO-pretrained) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)"
+   },
+   "status": "SKIPPED",
+   "problems": [
+    "The Google Drive file is empty (0 bytes); 27 of the 45 LLVIP_IF files in the Drive folder are empty. The OneDrive and Baidu mirrors require sign-in, so the checkpoint was not obtained."
+   ]
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolo11x infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolo11x-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/1T6qJuJvXl71gnHtrKPsARx90XNDbH70m/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 97.38,
+    "AP50_95": 69.01,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)"
+   },
+   "status": "SKIPPED",
+   "problems": [
+    "The Google Drive file is empty (0 bytes); 27 of the 45 LLVIP_IF files in the Drive folder are empty. The OneDrive and Baidu mirrors require sign-in, so the checkpoint was not obtained."
+   ]
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolo11x infrared-only (LLVIP_IF) COCO-pretrained init",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolo11x-e300-16-pretrained.pt",
+   "weight_url": "https://drive.google.com/file/d/1q6e7bRczv8P-0vHvRb_3eUseXahngwiz/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 97.41,
+    "AP50_95": 69.93,
+    "source": "Table 9 (IR, COCO-pretrained) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)"
+   },
+   "status": "SKIPPED",
+   "problems": [
+    "The Google Drive file is empty (0 bytes); 27 of the 45 LLVIP_IF files in the Drive folder are empty. The OneDrive and Baidu mirrors require sign-in, so the checkpoint was not obtained."
+   ]
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolo12x infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolo12x-e300-8-.pt",
+   "weight_url": "https://drive.google.com/file/d/1-r8pU1w5B9OawtTlK2WF0P1Rd_TY3syG/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 97.07,
+    "AP50_95": 67.18,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)"
+   },
+   "status": "SKIPPED",
+   "problems": [
+    "The Google Drive file is empty (0 bytes); 27 of the 45 LLVIP_IF files in the Drive folder are empty. The OneDrive and Baidu mirrors require sign-in, so the checkpoint was not obtained."
+   ]
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov10l infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov10l-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/1K9DxcP-s2XWUDFlSTWbb0micz8ThAhOo/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 96.62,
+    "AP50_95": 68.83,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)"
+   },
+   "status": "SKIPPED",
+   "problems": [
+    "The Google Drive file is empty (0 bytes); 27 of the 45 LLVIP_IF files in the Drive folder are empty. The OneDrive and Baidu mirrors require sign-in, so the checkpoint was not obtained."
+   ]
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov10m infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov10m-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/1Z5RFqw0mhNHWGHuKGxs1pDWSD0vHDUTh/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 96.89,
+    "AP50_95": 67.97,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)"
+   },
+   "status": "SKIPPED",
+   "problems": [
+    "The Google Drive file is empty (0 bytes); 27 of the 45 LLVIP_IF files in the Drive folder are empty. The OneDrive and Baidu mirrors require sign-in, so the checkpoint was not obtained."
+   ]
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov10m infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov10m-e300-16-2.pt",
+   "weight_url": "https://drive.google.com/file/d/1PyMLglulU7qQcGkka1tWPou3ybly82_6/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 96.89,
+    "AP50_95": 67.97,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)"
+   },
+   "status": "SKIPPED",
+   "problems": [
+    "The Google Drive file is empty (0 bytes); 27 of the 45 LLVIP_IF files in the Drive folder are empty. The OneDrive and Baidu mirrors require sign-in, so the checkpoint was not obtained."
+   ]
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov10s infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov10s-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/12OHST6XD4V5hNXmQWstsipP4ws94fmYF/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 97.07,
+    "AP50_95": 66.66,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)"
+   },
+   "status": "SKIPPED",
+   "problems": [
+    "The Google Drive file is empty (0 bytes); 27 of the 45 LLVIP_IF files in the Drive folder are empty. The OneDrive and Baidu mirrors require sign-in, so the checkpoint was not obtained."
+   ]
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov10x infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov10x-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/1FJJ4ZWV14mdQ-UaAeEs8pEl-vez135Ep/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 96.52,
+    "AP50_95": 69.82,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)"
+   },
+   "status": "SKIPPED",
+   "problems": [
+    "The Google Drive file is empty (0 bytes); 27 of the 45 LLVIP_IF files in the Drive folder are empty. The OneDrive and Baidu mirrors require sign-in, so the checkpoint was not obtained."
+   ]
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov3 infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov3-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/1kcQ762tY7h1HeZEmz5t0gLrI28ctcKSo/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 96.58,
+    "AP50_95": 66.78,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)"
+   },
+   "status": "SKIPPED",
+   "problems": [
+    "The Google Drive file is empty (0 bytes); 27 of the 45 LLVIP_IF files in the Drive folder are empty. The OneDrive and Baidu mirrors require sign-in, so the checkpoint was not obtained."
+   ]
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov3-tiny infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov3-tiny-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/1yBlEA0_JxKi7KgpNxiUBVV40tWUY0d9I/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 95.65,
+    "AP50_95": 62.62,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)"
+   },
+   "status": "SKIPPED",
+   "problems": [
+    "The Google Drive file is empty (0 bytes); 27 of the 45 LLVIP_IF files in the Drive folder are empty. The OneDrive and Baidu mirrors require sign-in, so the checkpoint was not obtained."
+   ]
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov4 infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov4-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/1EtnSrjYalEj0C55dBIDBncZ7z0jA1_MP/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 96.74,
+    "AP50_95": 66.43,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)"
+   },
+   "status": "SKIPPED",
+   "problems": [
+    "The Google Drive file is empty (0 bytes); 27 of the 45 LLVIP_IF files in the Drive folder are empty. The OneDrive and Baidu mirrors require sign-in, so the checkpoint was not obtained."
+   ]
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov5l infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov5l-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/1OU71daj3chnQw7B3elEahkrF0hE1YEPb/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 97.37,
+    "AP50_95": 68.2,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)"
+   },
+   "status": "SKIPPED",
+   "problems": [
+    "The Google Drive file is empty (0 bytes); 27 of the 45 LLVIP_IF files in the Drive folder are empty. The OneDrive and Baidu mirrors require sign-in, so the checkpoint was not obtained."
+   ]
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov5m infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov5m-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/1_KGdE-yKSgPwDTaad_0kajqgRPbSuIls/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 96.58,
+    "AP50_95": 66.12,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)"
+   },
+   "status": "SKIPPED",
+   "problems": [
+    "The Google Drive file is empty (0 bytes); 27 of the 45 LLVIP_IF files in the Drive folder are empty. The OneDrive and Baidu mirrors require sign-in, so the checkpoint was not obtained."
+   ]
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov5x infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov5x-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/1FgU5LznOaEzQAotq_n2M9S0vvbZnQtj_/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 97.31,
+    "AP50_95": 67.49,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)"
+   },
+   "status": "SKIPPED",
+   "problems": [
+    "The Google Drive file is empty (0 bytes); 27 of the 45 LLVIP_IF files in the Drive folder are empty. The OneDrive and Baidu mirrors require sign-in, so the checkpoint was not obtained."
+   ]
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov6l infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov6l-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/1yGKRxCqhR0kBPB4gwAkmDIE6DjVT7Ebs/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 96.69,
+    "AP50_95": 68.19,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)"
+   },
+   "status": "SKIPPED",
+   "problems": [
+    "The Google Drive file is empty (0 bytes); 27 of the 45 LLVIP_IF files in the Drive folder are empty. The OneDrive and Baidu mirrors require sign-in, so the checkpoint was not obtained."
+   ]
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov6m infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov6m-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/1ICC_iVwpOgo6Y-0YRSJ922UZLAj8e3N9/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 95.98,
+    "AP50_95": 64.72,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)"
+   },
+   "status": "SKIPPED",
+   "problems": [
+    "The Google Drive file is empty (0 bytes); 27 of the 45 LLVIP_IF files in the Drive folder are empty. The OneDrive and Baidu mirrors require sign-in, so the checkpoint was not obtained."
+   ]
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov6x infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov6x-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/1GsNLtKSPNJ_ZGENOVBT6BMR-w6ZbTe_O/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 96.84,
+    "AP50_95": 67.84,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)"
+   },
+   "status": "SKIPPED",
+   "problems": [
+    "The Google Drive file is empty (0 bytes); 27 of the 45 LLVIP_IF files in the Drive folder are empty. The OneDrive and Baidu mirrors require sign-in, so the checkpoint was not obtained."
+   ]
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov7 infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov7-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/1GvA8KKtQGucIqKhjfAhT9VkzMC7fLY9R/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 96.94,
+    "AP50_95": 65.29,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)"
+   },
+   "status": "SKIPPED",
+   "problems": [
+    "The Google Drive file is empty (0 bytes); 27 of the 45 LLVIP_IF files in the Drive folder are empty. The OneDrive and Baidu mirrors require sign-in, so the checkpoint was not obtained."
+   ]
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov8l infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov8l-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/14Ka2wvG6tdunr6DWkxqbu0j1orPlIKn8/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 97.07,
+    "AP50_95": 68.08,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)"
+   },
+   "status": "SKIPPED",
+   "problems": [
+    "The Google Drive file is empty (0 bytes); 27 of the 45 LLVIP_IF files in the Drive folder are empty. The OneDrive and Baidu mirrors require sign-in, so the checkpoint was not obtained."
+   ]
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov8m infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov8m-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/10U6xIkUmUKfd7bp4BEDcwOAGy5iMh6lz/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 96.49,
+    "AP50_95": 65.16,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)"
+   },
+   "status": "SKIPPED",
+   "problems": [
+    "The Google Drive file is empty (0 bytes); 27 of the 45 LLVIP_IF files in the Drive folder are empty. The OneDrive and Baidu mirrors require sign-in, so the checkpoint was not obtained."
+   ]
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov8x infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov8x-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/1dk4j2gFrWpHKCLXBO-4tyg0uW0KcUKjM/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 96.24,
+    "AP50_95": 66.44,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)"
+   },
+   "status": "SKIPPED",
+   "problems": [
+    "The Google Drive file is empty (0 bytes); 27 of the 45 LLVIP_IF files in the Drive folder are empty. The OneDrive and Baidu mirrors require sign-in, so the checkpoint was not obtained."
+   ]
+  },
+  {
+   "method": "YOLOv11-RGBT fork, yolov9m infrared-only (LLVIP_IF)",
+   "paper": "Wan et al., YOLOv11-RGBT: Towards a Comprehensive Single-Stage Multispectral Object Detection Framework, arXiv:2506.14696 (2025)",
+   "repo_url": "https://github.com/wandahangFY/YOLOv11-RGBT",
+   "repo_commit": "9cc2e208a3d3e8452e15b5ef47e1c536766aa1f7",
+   "weight_file": "LLVIP_IF-yolov9m-e300-16-.pt",
+   "weight_url": "https://drive.google.com/file/d/1JcboagP0AyBhIXle1Is4WIVXAXnSo8xH/view",
+   "weight_source": "Google Drive folder 14T2OaLAiMxlx8WJVyJ2x5DLI8RNI0R8m / Model weights / LLVIP-PT (README 'Google Drive Models')",
+   "repo_reported": {
+    "AP50": 96.3,
+    "AP50_95": 66.14,
+    "source": "Table 8 (IR column) of arXiv:2506.14696v2; computed by ultralytics val on the fork's own LLVIP test labels (ultralytics 101-pt interpolated AP)"
+   },
+   "status": "SKIPPED",
+   "problems": [
+    "The Google Drive file is empty (0 bytes); 27 of the 45 LLVIP_IF files in the Drive folder are empty. The OneDrive and Baidu mirrors require sign-in, so the checkpoint was not obtained."
+   ]
+  }
+ ]
+}
