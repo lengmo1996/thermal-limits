@@ -20,7 +20,7 @@ public from the publication of the paper).
 | `projects/models/`, `projects/datasets/`, `projects/evaluation/`, `projects/hooks/` | Modules imported by the configurations, including the KAIST, CVC-14 and SCUT-FIR evaluators |
 | `scripts/annotations/` | Converters that produce the KAIST, LLVIP, CVC-14 and SCUT-FIR test annotation files from the providers' downloads |
 | `predictions/ours/` | FP32 prediction caches (`.npz`) of our trained detectors, with their provenance (`provenance_*.json`: GPU and check against the logged metrics) |
-| `predictions/published/` | Predictions of the published detectors that we re-evaluate, with their manifests (source repository, commit, weights and their checksum) |
+| `predictions/published/` | Predictions of the published detectors that we re-evaluate, with their manifests (source repository, commit, weights and their checksum): the LLVIP models, and on KAIST the thermal ProbEn model, FreqKD, ICAFusion and TFDet, which we ran from their released checkpoints. Result files released by the authors of the other KAIST methods are not redistributed |
 | `audit/kaist_visibility/` | Visibility audit sample (identifiers and contrast, no boxes) and its labels |
 | `subsets/scut_fir_train_subset.txt` | File names of the 10,796 SCUT-FIR training images used |
 | `checkpoints_info/SHA256SUMS.txt` | SHA-256 of the ImageNet-pretrained backbones not fetched by MMDetection |

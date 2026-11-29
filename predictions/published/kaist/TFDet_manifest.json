@@ -1,0 +1,108 @@
+{
+ "method": "TFDet, target-aware fusion of RGB and thermal features on a two-stream Faster R-CNN with a shared VGG-16 backbone and FPN (Zhang, Zhang, Wang, Ying, Sheng, Yu, Li, Shen, \"TFDet: Target-Aware Fusion for RGB-T Pedestrian Detection\", IEEE TNNLS 36(7), 13276-13290, 2025, arXiv 2305.16580); RGB+TIR input",
+ "result_file": {
+  "path": "predictions/published/kaist/TFDet_result.txt",
+  "md5": "785c02aa7a4c93d16af1d4c4b64e2379",
+  "n_detections": 12441,
+  "n_images_with_detections": 1810,
+  "format": "KAIST benchmark txt, one detection per line: image_index,x,y,w,h,score; image_index is 1-based in the order of the 2252 images (image id + 1) of instances_val2017.json (KAIST test-all-20 order, set06/V000/I00019 ... set11/V001/I01539); boxes in the original 640x512 pixel frame; 4 decimals for boxes, 8 for scores",
+  "note": "our inference from the released checkpoint on the original KAIST test images. The authors' released result file was computed on test images in which they filled the boxes of non-person test annotations (see test_image_masking), so it is not used"
+ },
+ "repo": {
+  "url": "https://github.com/XueZ-phd/TFDet",
+  "commit": "8a027cb36f3b3ab9baa89761fc787b416656af85 (2026-07-11, 'upload ckpt for m3fd'), cloned 2026-11-29",
+  "license": "Apache-2.0 (repo LICENSE, MMDetection 2.24.1 fork)",
+  "local_modifications": "none to tracked source"
+ },
+ "weights": {
+  "file": "epoch_3.pth of runs/FasterRCNN_vgg16_channelRelation_dscSEFusion_similarityMax_1 (the KAIST checkpoint named in the README inference command), README 'Dataset and Models' (Baidu Netdisk)",
+  "md5": "0ed15b5c651d5fecd6615adb35760e04",
+  "size_bytes": 497669245,
+  "pickle_globals_checked": "only collections.OrderedDict, torch.FloatStorage, torch.LongStorage, torch._utils._rebuild_tensor_v2 (listed with pickletools before torch.load)",
+  "content": "mmcv checkpoint (meta, state_dict, optimizer), float32; 150 tensors, 62.2 M parameters; all 150 keys of FasterRCNN_RGBTwMask_wSpaAttV5 built from the repo config load with no missing key, no unexpected key and no shape mismatch",
+  "meta": "mmdet 2.24.1, mmcv 1.6.0, epoch 3, iter 4275, seed 210306, saved 2023-07-25, exp_name faster_rcnn_vgg16_fpn_sanitized-kaist_v5.py; env_info Python 3.7.13, PyTorch 1.10.1+cu111, CUDA 11.1, 2x RTX 3090"
+ },
+ "test_image_masking": {
+  "facts": [
+   "myCodesZoo/kaist_ignore_nonPerson.py builds the dataset zx-sanitized-kaist-keepPerson-fillNonPerson for both train and test: inside every box of the classes people, person? and cyclist of the annotation files (for the test set annotations/test/annotations_KAIST_test_set) it fills the pixels with the dataset mean ([91, 85, 75] visible, [45, 43, 45] LWIR, cv2 BGR order), keeping person boxes unfilled.",
+   "Compared with the original KAIST test frames, the authors' test images change 642 of 2252 LWIR images (2011591 pixels) and 642 visible images (2035005 pixels), always to the fill value.",
+   "The filled regions come from the test annotations, so the input of the released result file carries test-label information; these regions are ignore regions of the KAIST evaluation."
+  ],
+  "images_used_here": "the original KAIST test-all-20 visible and LWIR frames (PNG, 640x512) under the authors' file names; sampled frames are pixel-identical to the frames of the official KAIST seq videos"
+ },
+ "model_selection": {
+  "facts": [
+   "The config stored in the checkpoint meta is a fine-tuning run: load_from runs/FasterRCNN_vgg16_w_mask_SpaAttV2_ROIFocalLoss5_CIOU20_fpnFusion_bceCosine/epoch_9.pth (another run, not released), SGD lr 0.001 without warmup, steps [1, 6], max_epochs 10, evaluation interval 1 with the COCO bbox metric on data.val = coco_format/lwir_test.json, i.e. the 2252 test images.",
+   "The released file is epoch 3 of these 10 epochs. The choice of epoch 3 is not documented; myCodesZoo/cvtpkl2txt_person.py loops over epoch result pickles and computes the test MR of each.",
+   "The repo config of the same name trains from the ImageNet VGG-16 for 12 epochs with lr 0.01 and decay at epochs 8 and 11, as in the paper (Sec. IV-B); model and test pipeline equal the stored config, only the schedule and load_from differ.",
+   "The paper (arXiv v4, Sec. IV-A) calls the 2252 KAIST test images the validation set and names no other held-out split."
+  ],
+  "conclusion": "The released checkpoint was taken at epoch 3 of a fine-tuning run that evaluated the test set after every epoch, with no other validation set, so it was most likely selected on the test set."
+ },
+ "inference_settings": {
+  "environment": "Python 3.8.20, torch 1.10.1+cu111, torchvision 0.11.2+cu111, cuDNN 8.0.5, mmcv-full 1.6.0 (openmmlab cu111/torch1.10 wheel), numpy 1.23.5, opencv-python-headless 4.8.1.78, pycocotools 2.0.7; the repo's mmdet 2.24.1 fork on sys.path (not installed). Authors: Python 3.7.13, the same torch, CUDA 11.1 and mmcv",
+  "gpu": "1x RTX 3090 (driver 580.173.02), CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=1; torch 1.10 defaults (matmul and cuDNN TF32 on, as for the authors' torch 1.10 on RTX 3090), cudnn.benchmark off",
+  "config": "configs/faster_rcnn/faster_rcnn_vgg16_fpn_sanitized-kaist_v5.py of the repository (md5 1b03ba3cd36473f388566abf943e9f90) with only _base_, data_root and img_prefix changed",
+  "command": "tools/test.py of the repository (the README inference command) with this configuration and epoch_3.pth",
+  "authors_settings_kept": "LoadRGBTFromFile (LWIR file name, visible file = name with lwir -> visible, both 3-channel BGR uint8), ResizeRGBT keep_ratio to (640, 512) (no rescaling of 640x512 frames), NormalizeRGBT to_rgb with rgb_mean [91.392, 84.984, 75.076] / std [67.841, 64.853, 65.535] and lwir_mean [44.712, 42.793, 44.712] / std [28.165, 28.041, 28.165], PadRGBT size_divisor 32, no flip; test_cfg rpn nms_pre 3000, max_per_img 1000, NMS IoU 0.9; rcnn score_thr 0.01, NMS IoU 0.45, max_per_img 100; batch 1, FP32",
+  "conversion": "as myCodesZoo/cvtpkl2txt_person.py of the repository: x = x1 + 0.5, y = y1 + 0.5, w = x2 - x1 + 1, h = y2 - y1 + 1, scores >= 0, boxes with w / h > 1 removed (none here)",
+  "determinism": "a second run on the original images gave byte-identical detections"
+ },
+ "sanity_check": {
+  "authors_images": "the same pipeline on the authors' masked test images gives detections identical to their released epoch_3.pkl, and converting that pickle as above reproduces their released epoch_3-test-all.txt to the printed precision",
+  "coco_bbox": "mAP / mAP50 0.381 / 0.822 on the masked images, 0.342 / 0.733 on the original images (authors' lwir_test.json person boxes, mmdet CocoDataset evaluation)"
+ },
+ "evaluation": {
+  "tool": "projects/tools/tir_diagnostic.py eval kaist <result file> (official KAISTEval / MLPD evaluator)",
+  "ours_kaisteval": {
+   "MR_all": 28.72,
+   "MR_day": 30.04,
+   "MR_night": 26.13,
+   "MR_reasonable": 4.75,
+   "MR_reasonable_day": 5.27,
+   "MR_reasonable_night": 3.74,
+   "MR_near": 0.01,
+   "MR_medium": 9.79,
+   "MR_far": 56.55,
+   "MR_occ_none": 25.42,
+   "MR_occ_partial": 25.85,
+   "MR_occ_heavy": 47.49
+  },
+  "paper_table_iii": {
+   "all": 4.47,
+   "day": 5.22,
+   "night": 3.36,
+   "near": 0.0,
+   "medium": 9.29,
+   "far": 55.5,
+   "evaluator": "MATLAB KAIST toolbox of Li et al. (MSDS-RCNN)"
+  },
+  "authors_masked_file_kaisteval": {
+   "MR_all": 27.82,
+   "MR_day": 29.27,
+   "MR_night": 25.44,
+   "MR_reasonable": 4.46,
+   "MR_reasonable_day": 5.22,
+   "MR_reasonable_night": 3.36,
+   "MR_near": 0.0,
+   "MR_medium": 9.4,
+   "MR_far": 55.5,
+   "MR_occ_none": 24.75,
+   "MR_occ_partial": 24.87,
+   "MR_occ_heavy": 46.18
+  },
+  "repository_evaluator": {
+   "all": 4.37,
+   "day": 5.08,
+   "night": 3.36,
+   "note": "the repository's own Python evaluator gives these README values on the authors' masked file, and 4.66 / 5.13 / 3.74 on our result file"
+  }
+ },
+ "caveats": [
+  "Our Reasonable MR on the original test images is 4.75 / 5.27 / 3.74 (all / day / night). The released result file, computed from the masked test images, gives 4.46 / 5.22 / 3.36 with our evaluator, equal to the paper's 4.47 / 5.22 / 3.36 within 0.01; the difference to our values comes from the masked test images alone, since the same pipeline reproduces the released detections exactly.",
+  "Selected on test data: the checkpoint is epoch 3 of a fine-tuning run that evaluated the test set after every epoch (see model_selection).",
+  "The paper's training recipe (12 epochs from ImageNet, lr 0.01) differs from the recipe stored in the released checkpoint (10-epoch fine-tuning from another run's epoch-9 checkpoint, lr 0.001); we only ran inference.",
+  "The training images of the authors' dataset are masked the same way; this is part of their method and is not changed here.",
+  "Python 3.8.20 instead of the authors' 3.7.13; torch, CUDA and mmcv versions are the documented ones."
+ ]
+}

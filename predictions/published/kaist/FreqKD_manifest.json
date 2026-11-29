@@ -1,0 +1,104 @@
+{
+ "method": "FreqKD, DINO-DETR with a DINOv2 ViT-L/14-reg4 backbone distilled from the RGB DINOv2 teacher (Thaker, Narayanan, Aburaddaha, Rawashdeh, \"Match the Amplitude, Not the Layout: Phase-Aware Distillation from RGB Foundation Models to Infrared Detection\", WACV 2027, arXiv 2606.11572); IR-only input at test time",
+ "result_file": {
+  "path": "predictions/published/kaist/FreqKD_result.txt",
+  "md5": "a674f3143000c3d98fc6a4ec816b3e69",
+  "n_detections": 225200,
+  "n_images_with_detections": 2252,
+  "score_range": [
+   0.001839,
+   0.975393
+  ],
+  "format": "KAIST benchmark txt, one detection per line: image_index,x,y,w,h,score; image_index is 1-based in the order of the 2252 images (image id + 1) of instances_val2017.json (KAIST test-all-20 order, set06/V000/I00019 ... set11/V001/I01539); boxes in the original 640x512 pixel frame (LWIR); 6 decimals; the 100 highest-scoring queries of every image (DINO output, no score threshold, no NMS)"
+ },
+ "repo": {
+  "url": "https://github.com/tkeval/freq_decoupled_kd",
+  "commit": "91410d1caad8080425a239288fe22880e2ea9f0c (2026-11-22, 'README update'; code release 41708b7), cloned 2026-11-28",
+  "license": "Apache-2.0 (repo LICENSE, MMDetection base)",
+  "local_modifications": "none to tracked source"
+ },
+ "weights": {
+  "file": "freqkd_stage2_detector_kaist.pth (README 'Pretrained models': 'Stage-2 detector (alpha = 0.5) | 23.1 | 64.1')",
+  "drive_url": "https://drive.google.com/file/d/1nf4QCr5aRjXo0yvzaIiuiaMb9DPvBG_9/view",
+  "md5": "12f56b84ec18d2b401fc84957f204907",
+  "size_bytes": 2524110958,
+  "pickle_globals_checked": "only collections.OrderedDict, torch rebuild/storage, numpy reconstruct/dtype/scalar, _codecs.encode, builtins.getattr (HistoryBuffer statistics), mmengine HistoryBuffer",
+  "content": "mmengine checkpoint (meta, state_dict, message_hub; no optimizer state), float32; 994 tensors = all 653 keys of the DINO student (no missing key, no shape mismatch) + 341 teacher_backbone.* keys (frozen stage-1 copy, used only for the training loss)",
+  "meta": "epoch 8, iter 9472 of max 14208 (12 epochs), experiment stage2_freq_decoupled_det_20261102_215742, work_dir .../stage2/stage2_freq_decoupled_scale_pt5_rerun, mmengine 0.10.5, cfg = configs/kaist/distillation/stage2_freq_decoupled_det.py (lora_merge_scaling 0.5)"
+ },
+ "model_selection": {
+  "facts": [
+   "The checkpoint's message_hub records loop_stage 'val' and best_ckpt '.../best_coco_person_precision_epoch_8.pth' (CheckpointHook save_best='auto' on the val CocoMetric), so the released file is the best-on-val checkpoint saved after the epoch-8 validation; last_ckpt is epoch_8.pth.",
+   "Its logged val mAP per epoch 1-8: 15.7, 18.7, 20.8, 21.9, 21.5, 21.7, 22.2, 23.1 (mAP50 at epoch 8: 63.4); the README value 23.1 equals the epoch-8 val mAP.",
+   "The val set (configs/_base_/datasets/kaist_detection.py val/test ann_file annotations/instancesonly_filtered_all-20_val.json, not released) is the authors' '967-image val split'. Every 20th frame I(19+20k) of the ORIGINAL KAIST vbb test annotations of set06-set11 with at least one 'person' or 'person?' box gives exactly 967 images, so the split is 967 of the 2252 KAIST test-all-20 images (with the original, not the improved, test annotations).",
+   "Paper Sec. 4.1: 'The remaining scalars are selected conventionally on validation data' (high-band weight, LoRA merge scale alpha over {0.25, 0.5, 0.75, 1.0} spanning 60.4-64.1 mAP50, cut-off sweep)."
+  ],
+  "conclusion": "The checkpoint and the hyperparameters were selected on a 967-image subset of the KAIST test set, which favours the model on the test set."
+ },
+ "inference_settings": {
+  "environment": "docker image mmdetection:3.3.0 (python 3.10.13, torch 2.2.1, CUDA 12.1, cuDNN 8.9.2, mmcv 2.1.0, mmengine 0.10.3) with timm 1.0.15 and mmpretrain 1.2.0; the repository, including its mmdet 3.3.0 fork (KAISTDataset, distillers), on PYTHONPATH",
+  "gpu": "1x RTX 3090 (driver 580.173.02), CUDA_VISIBLE_DEVICES=0; torch defaults (matmul TF32 off, cuDNN TF32 on)",
+  "config": "our test configuration with _base_ = configs/kaist/dinov2/dino-5scale_dinov2-large-p14-reg4_8xb2-12e_kaist.py of the repository, i.e. the student detector that the stage-2 configuration passes unchanged to Stage2GuidedDetector; model type DINO (Stage2GuidedDetector.predict = DINO.predict), backbone pretrained=False (all weights from the checkpoint)",
+  "command": "python tools/test.py <our test configuration> freqkd_stage2_detector_kaist.pth",
+  "authors_settings_kept": "repo KAISTDataset (LWIR path moved to img_path, RGB not loaded), test pipeline LoadImageFromFile (3-channel BGR of the 8-bit LWIR frame) + Resize scale (640, 512) keep_ratio (scale factor 1 for 640x512 KAIST frames), DetDataPreprocessor ImageNet mean/std with bgr_to_rgb and pad_size_divisor 14 (644x518 input, 46x37 token grid as in the paper), DINO 900 queries, two-stage with box refinement, test_cfg max_per_img=100, no score threshold and no NMS (DINO default), test batch size 2",
+  "changed_from_authors": "test annotation file: all 2252 test-all-20 images of instances_val2017.json in the KAISTDataset format, with include_empty_images=True; evaluator DumpDetResults (raw detections)",
+  "images": "data/kaist_dataset_coco/val2017/setXX_VYYY_lwir_IZZZZZ.png (LWIR frames)",
+  "determinism": "a repeated run on the other RTX 3090 gave identical boxes and scores for all 2252 images"
+ },
+ "sanity_check": {
+  "what": "COCO bbox AP of our inference on the reconstructed 967-image validation split of the authors (2271 'person' and 'person?' boxes of the original KAIST vbb test annotations as person, iscrowd 0, no ignore regions), pycocotools with maxDets 100/300/1000 as in the repository CocoMetric",
+  "ours": {
+   "mAP": 23.2,
+   "mAP50": 63.6,
+   "mAP75": 10.3,
+   "APs": 16.2,
+   "APm": 23.7,
+   "APl": 36.6
+  },
+  "checkpoint_own_val_log_epoch_8": {
+   "mAP": 23.1,
+   "mAP50": 63.4,
+   "mAP75": 9.7,
+   "APs": 16.5,
+   "APm": 23.6,
+   "APl": 36.5
+  },
+  "readme": {
+   "mAP": 23.1,
+   "mAP50": 64.1
+  },
+  "paper_table_1": {
+   "mAP": 22.9,
+   "mAP50": 64.1,
+   "MR-2_own_rules": 38.4,
+   "APs": 16.6,
+   "APl": 35.7
+  },
+  "conclusion": "within 0.2 mAP / 0.2 mAP50 of the validation logged inside the checkpoint, so the inference and the split reconstruction reproduce the authors' evaluation of this checkpoint; the README/paper mAP50 64.1 exceeds the checkpoint's own logged 63.4 (the paper reports single runs with 3-seed spread +-0.4 for the headline rows)"
+ },
+ "evaluation": {
+  "tool": "projects/tools/tir_diagnostic.py eval kaist <result file> (official KAISTEval / MLPD evaluator)",
+  "ours_kaisteval": {
+   "MR_all": 54.07,
+   "MR_day": 57.17,
+   "MR_night": 47.23,
+   "MR_reasonable": 33.97,
+   "MR_reasonable_day": 38.63,
+   "MR_reasonable_night": 23.56,
+   "MR_near": 2.17,
+   "MR_medium": 44.08,
+   "MR_far": 71.39,
+   "MR_occ_none": 50.78,
+   "MR_occ_partial": 56.1,
+   "MR_occ_heavy": 75.77
+  },
+  "paper_mr_claim": "paper Sec. 5.1: re-scoring with 'the official toolbox' gives FreqKD 11.9 (baseline 13.4) reasonable MR on their split; KAISTEval (improved test annotations) on the same 967 images gives 28.51 reasonable (day 32.91, night 19.71); the toolbox and annotations behind the 11.9 are not stated, so it could not be reproduced"
+ },
+ "caveats": [
+  "Selected on test data: the released checkpoint is the best-val-mAP epoch (8 of 12) on 967 of the 2252 test images, and the hyperparameters were tuned on the same split.",
+  "DINO outputs its top 100 queries per image without score threshold or NMS; low-score duplicates are kept as in the authors' evaluation.",
+  "Among unoccluded persons (>= 32 px, occlusion 0) the cold recall at FPPI 0.1 (43.4) is higher than the zero (35.6) and warm-low (41.0) recall; among all persons cold has the lowest recall and the highest LAMR of the four polarity bins.",
+  "Reasonable MR 33.97 is far above the 11.9 stated in the paper for its own split; our KAISTEval on the reconstructed split gives 28.51.",
+  "Training annotations (instancesonly_filtered_all-02, 9,466 images per the paper) are not released; the paper does not say whether they are the sanitized ones."
+ ]
+}

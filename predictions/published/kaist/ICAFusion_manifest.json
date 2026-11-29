@@ -1,0 +1,78 @@
+{
+ "method": "ICAFusion, iterative cross-attention guided feature fusion of RGB and thermal features on a YOLOv5 detector with CSPDarkNet53 backbone (Shen, Chen, Liu, Zuo, Fan, Yang, \"ICAFusion: Iterative Cross-Attention Guided Feature Fusion for Multispectral Object Detection\", Pattern Recognition 145, 109913, 2024, arXiv 2308.07504); RGB+TIR input",
+ "result_file": {
+  "path": "predictions/published/kaist/ICAFusion_result.txt",
+  "md5": "7cd9fc627b89ab6335fa9d2e34623e6d",
+  "n_detections": 20540,
+  "n_images_with_detections": 2133,
+  "format": "KAIST benchmark txt, one detection per line: image_index,x,y,w,h,score; image_index is 1-based in the order of the 2252 images (image id + 1) of instances_val2017.json (KAIST test-all-20 order, set06/V000/I00019 ... set11/V001/I01539); boxes in the original 640x512 pixel frame; 4 decimals for boxes, 8 for scores; NMS order within an image",
+  "note": "our inference from the released checkpoint. The authors also released result files (README 'Files'), which the paper scores and which are not redistributed here; this file agrees with them detection by detection (see evaluation)"
+ },
+ "repo": {
+  "url": "https://github.com/chanchanchan97/ICAFusion",
+  "commit": "6c06b831c70f484b7a434d51cd71e2a2586d1998 (2026-06-03)",
+  "license": "AGPL-3.0",
+  "local_modifications": "none"
+ },
+ "weights": {
+  "file": "ICAFusion_kaist.pt",
+  "source": "README 'Weights', KAIST (Baidu Netdisk)",
+  "md5": "aa5f859b1e21ae7b44b46b6582626173",
+  "size_bytes": 241254155,
+  "pickle_globals_checked": "listed from archive/data.pkl with pickletools before loading: collections.OrderedDict, __builtin__.set, _codecs.encode, numpy scalar/dtype, torch storages and _rebuild_tensor_v2/_rebuild_parameter, torch.nn modules (Conv2d, BatchNorm2d, SiLU, GELU, Linear, LayerNorm, Dropout, MaxPool2d, Upsample, Sequential, ModuleList), models.common (Conv, C3, Bottleneck, SPPF, Concat, AdaptivePool2d, CrossAttention, CrossTransformerBlock, TransformerFusionBlock, LearnableCoefficient, LearnableWeights) and models.yolo_test (Model, Detect)",
+  "content": "YOLOv5 checkpoint after strip_optimizer: epoch -1, ema/optimizer/training_results/wandb_id None, best_fitness 0.0734, model = models.yolo_test.Model (names [person], stride up to 32)"
+ },
+ "model_selection": {
+  "facts": [
+   "data/multispectral/kaist.yaml of the repo sets val_rgb / val_ir to the test folders, so the validation set of training is the KAIST test set; 60 epochs (paper Sec. 4.2).",
+   "In the released train.py (commit 6c06b83), best.pt is saved at the highest fitness, and utils/metrics.fitness() weights only mAP@0.5 of the validation (= test) set. The lines right after it, commented out, select by the lowest MRresult[0] instead (fi = MRresult[0]; if fi < best_fitness), where MRresult[0] is the Reasonable-all MR of the MLPD evaluator on KAIST_annotation.json (the evaluation itself is commented out in test.py of this commit).",
+   "The released checkpoint stores best_fitness = 0.0734, which cannot be an mAP@0.5 of this model (our inference gives 0.778 on the YOLO labels of the KAIST test images) but equals the Reasonable MR of the released result files, 7.34, as a fraction."
+  ],
+  "conclusion": "The released checkpoint was kept as the epoch with the lowest Reasonable MR on the KAIST test set, and the released result files are its test output."
+ },
+ "inference_settings": {
+  "environment": "python 3.8, torch 1.10.1+cu113, numpy 1.23.5, opencv 4.8.1, einops 0.6.1, timm 0.6.13; the repository on sys.path",
+  "gpu": "1x RTX 3090",
+  "settings": "as test.py of the repo when called directly: attempt_load (EMA weights, Conv+BN fused), FP16 (half_precision=True), batch 1, img-size 640, create_dataloader_rgb_ir(pad=0.5, rect=True) -> letterboxed 672x544 input for the 640x512 frames, model(img_rgb, img_ir), non_max_suppression(conf_thres 0.001, iou_thres 0.5, multi_label=True), scale_coords to 640x512, x1, y1, w, h boxes; only the image index differs (image id + 1 of instances_val2017.json instead of the sorted label folder of the authors)",
+  "images": "KAIST test-all-20 visible and LWIR frames (PNG, 640x512) as setXX_VYYY_IZZZZZ.png in visible/ and infrared/ folders, paired by sorted name as in the repository; sampled frames are pixel-identical to the frames of the official KAIST seq videos",
+  "determinism": "a second FP16 run gave a byte-identical file"
+ },
+ "evaluation": {
+  "tool": "projects/tools/tir_diagnostic.py eval kaist <result file> (official KAISTEval / MLPD evaluator)",
+  "ours_kaisteval": {
+   "MR_all": 22.49,
+   "MR_day": 23.99,
+   "MR_night": 19.18,
+   "MR_reasonable": 7.0,
+   "MR_reasonable_day": 8.22,
+   "MR_reasonable_night": 5.49,
+   "MR_near": 0.0,
+   "MR_medium": 10.67,
+   "MR_far": 33.09,
+   "MR_occ_none": 17.65,
+   "MR_occ_partial": 25.64,
+   "MR_occ_heavy": 47.67
+  },
+  "paper_table_9": {
+   "all": 7.17,
+   "day": 6.82,
+   "night": 7.85
+  },
+  "authors_released_files": {
+   "MR_reasonable": 7.34,
+   "MR_reasonable_day": 8.37,
+   "MR_reasonable_night": 5.86
+  },
+  "agreement_with_released_files": "per image, detections matched at IoU >= 0.5: of our 2972 detections with score >= 0.3, 2848 (95.8%) match a released detection with score >= 0.3 (2882 in total), median IoU 0.980, median |score difference| 0.005; at score >= 0.5, 464 of 499 (93.0%), median IoU 0.987; max score 0.6206 vs 0.6162, so the checkpoint is the model behind the released files",
+  "fp32_sensitivity": {
+   "MR_reasonable": 6.95,
+   "MR_reasonable_day": 8.08,
+   "MR_reasonable_night": 5.56
+  }
+ },
+ "caveats": [
+  "Reasonable MR 7.00 / 8.22 / 5.49 (all / day / night) against 7.17 / 6.82 / 7.85 in Table 9 of the paper and 7.34 / 8.37 / 5.86 for the authors' released result files. The README states that the released files come from a later version of the code with the same fusion module; the checkpoint behaves like these files.",
+  "Selected on test data: the KAIST configuration uses the test set as validation set, and the checkpoint stores the test-set Reasonable MR of the released files as its best fitness.",
+  "FP16 inference as in the repository; FP32 changes the Reasonable MR by at most 0.14."
+ ]
+}
