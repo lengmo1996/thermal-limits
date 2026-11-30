@@ -16,7 +16,7 @@ public from the publication of the paper).
 |---|---|
 | `release/tir_diagnostic_v1/` | Per-object attribute files of the five test sets ([format](release/tir_diagnostic_v1/README.md)) |
 | `projects/tools/tir_diagnostic.py` | Evaluation tool: official metrics and attribute-stratified miss rate and recall |
-| `projects/configs/` | Training configurations of all detectors and interventions in the paper |
+| `projects/configs/` | Training configurations of all detectors and detector modifications in the paper |
 | `projects/models/`, `projects/datasets/`, `projects/evaluation/`, `projects/hooks/` | Modules imported by the configurations, including the KAIST, CVC-14 and SCUT-FIR evaluators |
 | `scripts/annotations/` | Converters that produce the KAIST, LLVIP, CVC-14 and SCUT-FIR test annotation files from the providers' downloads |
 | `predictions/ours/` | FP32 prediction caches (`.npz`) of our trained detectors, with their provenance (`provenance_*.json`: GPU and check against the logged metrics) |
@@ -95,7 +95,7 @@ python projects/tools/tir_diagnostic.py eval llvip dets.npz      # cache format 
 For KAIST the tool reports the official Reasonable, scale and occlusion miss rates (KAISTEval). For every benchmark it
 reports, for each attribute subset, the log-average miss rate over nine FPPI points in [0.01, 1] and the recall at
 FPPI 0.1. Ground truth outside a subset is treated as an ignore region. Polarity and low-contrast subsets contain
-objects at least 32 px tall. We recommend reporting the mean and standard deviation over at least three seeds, and
+objects at least 32 px tall. We recommend reporting the mean and the range over at least three seeds, and
 sequence-bootstrap intervals on KAIST.
 
 The same command scores the released caches, for example `eval kaist predictions/ours/kaist_s0.npz` for
@@ -119,7 +119,7 @@ bash /path/to/mmdetection/tools/dist_train.sh projects/configs/thermal_benchmark
 
 | Folder | Experiments |
 |---|---|
-| `projects/configs/thermal_benchmark/` | VFNet-R50 on FLIR and KAIST, the P2 variant, the interventions, and the visible-only and fused KAIST inputs |
+| `projects/configs/thermal_benchmark/` | VFNet-R50 on FLIR and KAIST, P2 on FLIR, KAIST and LLVIP, the candidate modules, and the visible and fused KAIST inputs |
 | `projects/configs/strengthening/` | RTMDet-s, and VFNet with a Swin-T backbone with and without P2 |
 | `projects/configs/strengthening_datasets/` | VFNet-R50 with and without P2 on CVC-14 and SCUT-FIR |
 | `projects/configs/detector_generality/` | Faster R-CNN with and without P2, and DINO |
