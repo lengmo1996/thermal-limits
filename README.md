@@ -126,7 +126,7 @@ bash /path/to/mmdetection/tools/dist_train.sh projects/configs/thermal_benchmark
 | `projects/configs/localization_infodrop/baseline.py`, `projects/configs/replication/` | VFNet-R50 on LLVIP and the quality-ranking loss |
 | `projects/configs/base_model/vfnet_*llvip*.py` | VFNet-R50, InfoDrop and the thermal focus attention on LLVIP |
 
-The weights of the final epoch of all 129 trained models are on Hugging Face,
+The weights of the final epoch of all 130 trained models are on Hugging Face,
 [lengmo/thermal-limits-checkpoints](https://huggingface.co/lengmo/thermal-limits-checkpoints) (public from the publication of the paper), each with the
 training configuration it was trained with (`config.py`, seed included). Its `checkpoints.csv` names the
 configuration in `projects/configs/` and the cached predictions in `predictions/ours/` of each checkpoint:
